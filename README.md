@@ -1,5 +1,10 @@
 # VOLRIA
 
+[![Tests](https://github.com/Maxchomakh/volria/actions/workflows/tests.yml/badge.svg)](https://github.com/Maxchomakh/volria/actions/workflows/tests.yml)
+[![Slither](https://github.com/Maxchomakh/volria/actions/workflows/slither.yml/badge.svg)](https://github.com/Maxchomakh/volria/actions/workflows/slither.yml)
+[![Etherscan vérifié](https://img.shields.io/badge/Etherscan-code%20v%C3%A9rifi%C3%A9-21325b)](https://etherscan.io/address/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da#code)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 VOLRIA est un token ERC-20 éducatif, déployé sur le réseau Ethereum, avec son code source public.
 
 ## Caractéristiques
@@ -73,6 +78,8 @@ Le contrat n'a pas été audité et le créateur détient la majorité du supply
 ## Sécurité
 
 Fonctionnement du contrat, pouvoirs du propriétaire, précautions sur les autorisations et vérification sur Etherscan : voir [docs/securite.md](docs/securite.md).
+
+Le contrat est analysé automatiquement par les tests et par Slither à chaque modification. Pour signaler une faille : voir [SECURITY.md](SECURITY.md).
 
 ## Avertissement
 

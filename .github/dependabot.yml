@@ -1,0 +1,12 @@
+# Dependabot vérifie chaque mois si les bibliothèques utilisées ont des mises à jour de sécurité.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

@@ -1,0 +1,35 @@
+# Analyse de sécurité automatique du contrat avec Slither (Trail of Bits).
+# Les résultats apparaissent dans l'onglet "Security" > "Code scanning" du dépôt.
+# Ce n'est pas un audit : c'est une analyse automatique qui signale les erreurs connues.
+name: Slither
+
+on:
+  push:
+    branches: [main]
+    paths: ["contracts/**", "hardhat.config.js", "package*.json", ".github/workflows/slither.yml"]
+  pull_request:
+    paths: ["contracts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Slither
+        uses: crytic/slither-action@v0.4.0
+        id: slither
+        with:
+          node-version: 20
+          target: .
+          slither-args: --filter-paths node_modules
+          sarif: results.sarif
+          fail-on: none
+      - name: Envoyer les résultats à GitHub
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.slither.outputs.sarif }}
