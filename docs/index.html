@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TvTeqslTI4GwPnCHhQ71nPVZuDSJwY3A/Tn3RGF1cTY=' 'sha256-LfTw7bQ6deapO1cn/eWzUttXqNSlqUM6TXjT198CnJY=' 'sha256-OHX04lCMiJIwRcG3APg6THxk42aZYzvPZAvSirMM4y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.coingecko.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VOLRIA</title>
   <meta name="description" content="VOLRIA : jeton ERC-20 éducatif et gratuit sur Ethereum, code source public. Free educational ERC-20 token on Ethereum.">
@@ -627,7 +629,16 @@
     }
     function load() {
       fetch(API).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (d) { prices = d; drawTicker(); drawTags(); })
+        .then(function (d) {
+          // On ne garde que des nombres : aucune donnée externe n'est insérée telle quelle dans la page.
+          var clean = {};
+          COINS.forEach(function (c) {
+            var q = d && d[c[0]];
+            var usd = q ? Number(q.usd) : NaN, ch = q ? Number(q.usd_24h_change) : NaN;
+            if (isFinite(usd) && usd > 0) clean[c[0]] = { usd: usd, usd_24h_change: isFinite(ch) ? ch : null };
+          });
+          prices = clean; drawTicker(); drawTags();
+        })
         .catch(function () {});
     }
     drawTicker(); drawTags(); load();

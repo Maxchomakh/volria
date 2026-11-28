@@ -12,11 +12,13 @@ require("dotenv").config();
 
 const CONTRACT = "0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da";
 const DECIMALS = 18n;
-const WEBSITE = "https://maxchomakh.github.io/volria/";
+const WEBSITE = "https://volria.online";
 const ETHERSCAN = `https://etherscan.io/token/${CONTRACT}`;
 const GITHUB = "https://github.com/Maxchomakh/volria";
-const X_URL = "https://x.com/MChomakh12634";
-const DISCORD = "https://discord.gg/M4znq7nzs";
+const X_URL = "https://x.com/volria_fr";
+// Comptes officiels : uniquement ceux listés sur https://volria.online
+const FACEBOOK = "https://www.facebook.com/profile.php?id=61596749170827";
+const ZEALY = "https://zealy.io/cw/volria";
 
 // ---------------------------------------------------------------------------
 // Textes (français / anglais)
@@ -129,8 +131,8 @@ const FAQ = [
     id: "links",
     q: { fr: "Liens officiels", en: "Official links" },
     a: {
-      fr: `🌐 Site : ${WEBSITE}\n💻 GitHub : ${GITHUB}\n𝕏 X : ${X_URL}\n💬 Discord : ${DISCORD}\n🔎 Etherscan : ${ETHERSCAN}`,
-      en: `🌐 Website: ${WEBSITE}\n💻 GitHub: ${GITHUB}\n𝕏 X: ${X_URL}\n💬 Discord: ${DISCORD}\n🔎 Etherscan: ${ETHERSCAN}`,
+      fr: `🌐 Site : ${WEBSITE}\n💻 GitHub : ${GITHUB}\n𝕏 X : ${X_URL}\n📘 Facebook : ${FACEBOOK}\n🎯 Zealy : ${ZEALY}\n🔎 Etherscan : ${ETHERSCAN}`,
+      en: `🌐 Website: ${WEBSITE}\n💻 GitHub: ${GITHUB}\n𝕏 X: ${X_URL}\n📘 Facebook: ${FACEBOOK}\n🎯 Zealy: ${ZEALY}\n🔎 Etherscan: ${ETHERSCAN}`,
     },
   },
 ];
