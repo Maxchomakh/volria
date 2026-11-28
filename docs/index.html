@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VOLRIA</title>
+  <meta name="description" content="VOLRIA : jeton ERC-20 éducatif et gratuit sur Ethereum, code source public. Free educational ERC-20 token on Ethereum.">
   <style>
     :root {
       --bg: #050510;
@@ -173,6 +174,14 @@
     .wallet-msg { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
     .wallet-msg.ok { color: #34d399; }
     .wallet-msg.err { color: var(--warn-text); }
+    .lang-switch { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-start; }
+    .lang-switch button {
+      font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; letter-spacing: .5px;
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border); background: #0a0f26; color: var(--muted);
+    }
+    .lang-switch button:hover { color: var(--text); border-color: var(--accent); }
+    .lang-switch button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #050510; }
+    @media (max-width: 560px) { header { flex-wrap: wrap; } .lang-switch { margin-left: 0; width: 100%; } }
     footer { color: var(--muted); font-size: 0.9rem; text-align: center; padding-top: 16px; }
   </style>
 </head>
@@ -181,144 +190,179 @@
 <div class="container">
 
   <header>
-    <div class="logo-3d"><img src="img/volria-logo-256.png" alt="Logo VOLRIA"></div>
+    <div class="logo-3d"><img src="img/volria-logo-256.png" alt="Logo VOLRIA" data-i18n-alt="a_logo"></div>
     <div>
       <h1>VOLRIA</h1>
-      <p>Token ERC-20 sur Ethereum, avec code source public.</p>
+      <p data-i18n="hdr_sub">Token ERC-20 sur Ethereum, avec code source public.</p>
     </div>
+    <nav class="lang-switch" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" lang="fr">FR</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="es" lang="es">ES</button>
+      <button type="button" data-lang="ru" lang="ru">RU</button>
+      <button type="button" data-lang="uk" lang="uk">UK</button>
+    </nav>
   </header>
 
-  <section class="hero3d" aria-label="Pièce VOLRIA en 3D, entourée de blocs">
+  <section class="hero3d" aria-label="Pièce VOLRIA en 3D, entourée de blocs" data-i18n-aria="a_hero">
     <div class="stage" id="stage">
       <div class="scene" id="scene">
         <div class="coin" id="coin"></div>
         <div class="orbit" id="orbit"></div>
       </div>
     </div>
-    <p class="hero-hint">Fais glisser pour tourner la pièce · chaque cube représente un bloc de la chaîne Ethereum</p>
+    <p class="hero-hint" data-i18n="hint">Fais glisser pour tourner la pièce · chaque cube représente un bloc de la chaîne Ethereum</p>
   </section>
 
   <section class="card">
-    <h2>Informations du token</h2>
+    <h2 data-i18n="info_h">Informations du token</h2>
     <div class="grid">
-      <div class="stat"><span>Nom</span><strong>Volria</strong></div>
-      <div class="stat"><span>Symbole</span><strong>VOLRIA</strong></div>
-      <div class="stat"><span>Réseau</span><strong>Ethereum mainnet</strong></div>
-      <div class="stat"><span>Standard</span><strong>ERC-20</strong></div>
-      <div class="stat"><span>Décimales</span><strong>18</strong></div>
-      <div class="stat"><span>Supply maximum</span><strong>1 000 000 000</strong></div>
+      <div class="stat"><span data-i18n="s_name">Nom</span><strong>Volria</strong></div>
+      <div class="stat"><span data-i18n="s_symbol">Symbole</span><strong>VOLRIA</strong></div>
+      <div class="stat"><span data-i18n="s_network">Réseau</span><strong>Ethereum mainnet</strong></div>
+      <div class="stat"><span data-i18n="s_std">Standard</span><strong>ERC-20</strong></div>
+      <div class="stat"><span data-i18n="s_dec">Décimales</span><strong>18</strong></div>
+      <div class="stat"><span data-i18n="s_max">Supply maximum</span><strong>1 000 000 000</strong></div>
     </div>
-    <p style="margin-top:16px;">Adresse officielle du contrat :</p>
+    <p style="margin-top:16px;" data-i18n="addr_l">Adresse officielle du contrat :</p>
     <code>0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da</code>
     <div class="wallet-actions">
-      <button type="button" class="btn btn-primary" id="add-metamask">🦊 Ajouter VOLRIA à MetaMask</button>
-      <button type="button" class="btn" id="copy-address">Copier l'adresse</button>
+      <button type="button" class="btn btn-primary" id="add-metamask" data-i18n="btn_mm">🦊 Ajouter VOLRIA à MetaMask</button>
+      <button type="button" class="btn" id="copy-address" data-i18n="btn_copy">Copier l'adresse</button>
     </div>
     <p class="wallet-msg" id="wallet-msg" role="status" aria-live="polite"></p>
-    <p style="color:var(--muted); font-size:0.9rem;">Le bouton ajoute seulement le jeton à l'affichage de ton portefeuille : aucune signature, aucun paiement. Vérifie toujours cette adresse avant toute interaction avec un token qui porte le nom Volria.</p>
+    <p style="color:var(--muted); font-size:0.9rem;" data-i18n="mm_note">Le bouton ajoute seulement le jeton à l'affichage de ton portefeuille : aucune signature, aucun paiement. Vérifie toujours cette adresse avant toute interaction avec un token qui porte le nom Volria.</p>
   </section>
 
   <section class="warning">
-    <h2>Transparence</h2>
+    <h2 data-i18n="transp_h">Transparence</h2>
     <ul>
-      <li>Le contrat <strong>n'a pas été audité</strong>.</li>
-      <li>Le créateur détient la majorité du supply en circulation.</li>
-      <li>Le propriétaire du contrat peut encore créer de nouveaux tokens, jusqu'au maximum de 1 000 000 000.</li>
-      <li>Il n'existe pas de pool de liquidité à ce jour.</li>
-      <li>Ce projet ne promet aucune valeur, aucun prix et aucun rendement. Rien sur ce site n'est un conseil financier.</li>
-      <li>Nous ne contactons jamais personne en privé pour vendre des tokens, les lister sur un exchange ou demander des clés de wallet. Tout message de ce type est une arnaque.</li>
+      <li data-i18n="t1">Le contrat <strong>n'a pas été audité</strong>.</li>
+      <li data-i18n="t2">Le créateur détient la majorité du supply en circulation.</li>
+      <li data-i18n="t3">Le propriétaire du contrat peut encore créer de nouveaux tokens, jusqu'au maximum de 1 000 000 000.</li>
+      <li data-i18n="t4">Il n'existe pas de pool de liquidité à ce jour.</li>
+      <li data-i18n="t5">Ce projet ne promet aucune valeur, aucun prix et aucun rendement. Rien sur ce site n'est un conseil financier.</li>
+      <li data-i18n="t6">Nous ne contactons jamais personne en privé pour vendre des tokens, les lister sur un exchange ou demander des clés de wallet. Tout message de ce type est une arnaque.</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>Feuille de route</h2>
-    <p style="color:var(--muted);">Cette feuille de route est indicative. Aucune étape n'est considérée comme réalisée, sauf mention contraire. Aucun prix, listing ou rendement n'est garanti.</p>
+    <h2 data-i18n="rm_h">Feuille de route</h2>
+    <p style="color:var(--muted);" data-i18n="rm_note">Cette feuille de route est indicative. Aucune étape n'est considérée comme réalisée, sauf mention contraire. Aucun prix, listing ou rendement n'est garanti.</p>
     <div class="rm-grid">
       <div class="rm-card" style="--c:#60a5fa">
-        <p class="rm-q">Q4 2026 <span class="rm-now">EN COURS</span></p>
-        <p class="rm-t">Présence et transparence</p>
+        <p class="rm-q">Q4 2026 <span class="rm-now" data-i18n="rm_now">EN COURS</span></p>
+        <p class="rm-t" data-i18n="q4t">Présence et transparence</p>
         <ul>
-          <li class="done">Contrat sur Ethereum mainnet</li>
-          <li class="done">Code public sous licence MIT</li>
-          <li class="done">Site officiel et contact</li>
-          <li>Répartition du supply sur le site</li>
-          <li>Demande Etherscan en attente</li>
+          <li class="done" data-i18n="q4a">Contrat sur Ethereum mainnet</li>
+          <li class="done" data-i18n="q4b">Code public sous licence MIT</li>
+          <li class="done" data-i18n="q4c">Site officiel et contact</li>
+          <li data-i18n="q4d">Répartition du supply sur le site</li>
+          <li data-i18n="q4e">Demande Etherscan en attente</li>
         </ul>
       </div>
       <div class="rm-card" style="--c:#2dd4bf">
         <p class="rm-q">Q1 2027</p>
-        <p class="rm-t">Sécurité</p>
+        <p class="rm-t" data-i18n="q1t">Sécurité</p>
         <ul>
-          <li>Authentification à deux facteurs</li>
-          <li>Préparation de l'audit</li>
-          <li>Réponses à Etherscan</li>
+          <li data-i18n="q1a">Authentification à deux facteurs</li>
+          <li data-i18n="q1b">Préparation de l'audit</li>
+          <li data-i18n="q1c">Réponses à Etherscan</li>
         </ul>
       </div>
       <div class="rm-card" style="--c:#a78bfa">
         <p class="rm-q">Q2 2027</p>
-        <p class="rm-t">Vérification</p>
+        <p class="rm-t" data-i18n="q2t">Vérification</p>
         <ul>
-          <li>Relecture indépendante du contrat</li>
-          <li>Publication du rapport d'audit</li>
-          <li>Gestion de la trésorerie</li>
+          <li data-i18n="q2a">Relecture indépendante du contrat</li>
+          <li data-i18n="q2b">Publication du rapport d'audit</li>
+          <li data-i18n="q2c">Gestion de la trésorerie</li>
         </ul>
       </div>
       <div class="rm-card" style="--c:#fbbf24">
         <p class="rm-q">Q3 2027</p>
-        <p class="rm-t">Information</p>
+        <p class="rm-t" data-i18n="q3t">Information</p>
         <ul>
-          <li>Calendrier de mises à jour</li>
-          <li>Ajout à MetaMask</li>
-          <li>Étude des frais, après audit</li>
+          <li data-i18n="q3a">Calendrier de mises à jour</li>
+          <li data-i18n="q3b">Ajout à MetaMask</li>
+          <li data-i18n="q3c">Étude des frais, après audit</li>
         </ul>
       </div>
       <div class="rm-card" style="--c:#f472b6">
         <p class="rm-q">Q4 2027</p>
-        <p class="rm-t">Cadre et bilan</p>
+        <p class="rm-t" data-i18n="q5t">Cadre et bilan</p>
         <ul>
-          <li>Obligations légales par pays</li>
-          <li>Bilan annuel</li>
-          <li>Mise à jour de cette feuille</li>
+          <li data-i18n="q5a">Obligations légales par pays</li>
+          <li data-i18n="q5b">Bilan annuel</li>
+          <li data-i18n="q5c">Mise à jour de cette feuille</li>
         </ul>
       </div>
     </div>
-    <p style="margin-top:14px;">Détails : <a href="roadmap.md">roadmap.md</a></p>
+    <p style="margin-top:14px;" data-i18n="rm_det">Détails : <a href="roadmap.md">roadmap.md</a></p>
   </section>
 
   <section class="card">
-    <h2>Documents</h2>
+    <h2 data-i18n="docs_h">Documents</h2>
     <ul>
-      <li><a href="specification.md">Spécification</a></li>
-      <li><a href="architecture.md">Architecture</a></li>
-      <li><a href="securite.md">Sécurité et vérification</a></li>
-      <li><a href="https://github.com/Maxchomakh/volria">Code source sur GitHub</a></li>
+      <li><a href="specification.md" data-i18n="d1">Spécification</a></li>
+      <li><a href="architecture.md" data-i18n="d2">Architecture</a></li>
+      <li><a href="securite.md" data-i18n="d3">Sécurité et vérification</a></li>
+      <li><a href="https://github.com/Maxchomakh/volria" data-i18n="d4">Code source sur GitHub</a></li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>Comptes officiels</h2>
-    <p>Volria n'existe que sur ces comptes :</p>
+    <h2 data-i18n="off_h">Comptes officiels</h2>
+    <p data-i18n="off_p">Volria n'existe que sur ces comptes :</p>
     <div class="official-grid">
-      <a class="official" href="https://volria.online"><span>Site</span><strong>volria.online</strong></a>
+      <a class="official" href="https://volria.online"><span data-i18n="o_site">Site</span><strong>volria.online</strong></a>
       <a class="official" href="https://x.com/volria_fr" rel="noopener" target="_blank"><span>X (Twitter)</span><strong>@volria_fr</strong></a>
       <a class="official" href="https://www.facebook.com/profile.php?id=61596749170827" rel="noopener" target="_blank"><span>Facebook</span><strong>Volria</strong></a>
-      <a class="official" href="https://zealy.io/cw/volria" rel="noopener" target="_blank"><span>Zealy</span><strong>Quêtes Volria</strong></a>
-      <a class="official" href="https://github.com/Maxchomakh/volria" rel="noopener" target="_blank"><span>GitHub</span><strong>Code source</strong></a>
-      <a class="official" href="mailto:contact@volria.online"><span>E-mail</span><strong>contact@volria.online</strong></a>
+      <a class="official" href="https://zealy.io/cw/volria" rel="noopener" target="_blank"><span>Zealy</span><strong data-i18n="o_quests">Quêtes Volria</strong></a>
+      <a class="official" href="https://github.com/Maxchomakh/volria" rel="noopener" target="_blank"><span>GitHub</span><strong data-i18n="o_code">Code source</strong></a>
+      <a class="official" href="mailto:contact@volria.online"><span data-i18n="o_mail">E-mail</span><strong>contact@volria.online</strong></a>
     </div>
-    <p class="official-warn">⚠️ Tout autre compte qui se présente comme Volria est faux. Volria ne t'écrira jamais en privé, ne vend rien et ne te demandera jamais ta phrase secrète.</p>
+    <p class="official-warn" data-i18n="off_warn">⚠️ Tout autre compte qui se présente comme Volria est faux. Volria ne t'écrira jamais en privé, ne vend rien et ne te demandera jamais ta phrase secrète.</p>
   </section>
 
   <section class="card">
-    <h2>Contact</h2>
-    <p>Pour toute question officielle : <a href="mailto:contact@volria.online">contact@volria.online</a>.</p>
+    <h2 data-i18n="contact_h">Contact</h2>
+    <p data-i18n="contact_p">Pour toute question officielle : <a href="mailto:contact@volria.online">contact@volria.online</a>.</p>
   </section>
 
-  <footer>
+  <footer data-i18n="footer">
     VOLRIA est un projet sous licence MIT. Voir le fichier LICENSE du dépôt.
   </footer>
 
 </div>
+<script>
+  // Traductions du site : FR (par défaut), EN, ES, RU, UK
+  var I18N = {"hdr_sub": {"fr": "Token ERC-20 sur Ethereum, avec code source public.", "en": "ERC-20 token on Ethereum, with public source code.", "es": "Token ERC-20 en Ethereum, con código fuente público.", "ru": "Токен ERC-20 в сети Ethereum с открытым исходным кодом.", "uk": "Токен ERC-20 у мережі Ethereum з відкритим вихідним кодом."}, "hint": {"fr": "Fais glisser pour tourner la pièce · chaque cube représente un bloc de la chaîne Ethereum", "en": "Drag to rotate the coin · each cube represents a block of the Ethereum chain", "es": "Arrastra para girar la moneda · cada cubo representa un bloque de la cadena Ethereum", "ru": "Потяните, чтобы повернуть монету · каждый куб — это блок цепочки Ethereum", "uk": "Потягніть, щоб повернути монету · кожен куб — це блок ланцюжка Ethereum"}, "info_h": {"fr": "Informations du token", "en": "Token information", "es": "Información del token", "ru": "Информация о токене", "uk": "Інформація про токен"}, "s_name": {"fr": "Nom", "en": "Name", "es": "Nombre", "ru": "Название", "uk": "Назва"}, "s_symbol": {"fr": "Symbole", "en": "Symbol", "es": "Símbolo", "ru": "Символ", "uk": "Символ"}, "s_network": {"fr": "Réseau", "en": "Network", "es": "Red", "ru": "Сеть", "uk": "Мережа"}, "s_std": {"fr": "Standard", "en": "Standard", "es": "Estándar", "ru": "Стандарт", "uk": "Стандарт"}, "s_dec": {"fr": "Décimales", "en": "Decimals", "es": "Decimales", "ru": "Десятичные знаки", "uk": "Десяткові знаки"}, "s_max": {"fr": "Supply maximum", "en": "Maximum supply", "es": "Suministro máximo", "ru": "Максимальный объём", "uk": "Максимальний обсяг"}, "addr_l": {"fr": "Adresse officielle du contrat :", "en": "Official contract address:", "es": "Dirección oficial del contrato:", "ru": "Официальный адрес контракта:", "uk": "Офіційна адреса контракту:"}, "btn_mm": {"fr": "🦊 Ajouter VOLRIA à MetaMask", "en": "🦊 Add VOLRIA to MetaMask", "es": "🦊 Añadir VOLRIA a MetaMask", "ru": "🦊 Добавить VOLRIA в MetaMask", "uk": "🦊 Додати VOLRIA до MetaMask"}, "btn_copy": {"fr": "Copier l'adresse", "en": "Copy address", "es": "Copiar la dirección", "ru": "Скопировать адрес", "uk": "Скопіювати адресу"}, "mm_note": {"fr": "Le bouton ajoute seulement le jeton à l'affichage de ton portefeuille : aucune signature, aucun paiement. Vérifie toujours cette adresse avant toute interaction avec un token qui porte le nom Volria.", "en": "The button only adds the token to your wallet's display: no signature, no payment. Always check this address before interacting with any token named Volria.", "es": "El botón solo añade el token a la vista de tu monedero: sin firma, sin pago. Verifica siempre esta dirección antes de interactuar con cualquier token llamado Volria.", "ru": "Кнопка только добавляет токен в отображение вашего кошелька: без подписи и без оплаты. Всегда проверяйте этот адрес перед любым действием с токеном под названием Volria.", "uk": "Кнопка лише додає токен до відображення вашого гаманця: без підпису й без оплати. Завжди перевіряйте цю адресу перед будь-якою дією з токеном під назвою Volria."}, "transp_h": {"fr": "Transparence", "en": "Transparency", "es": "Transparencia", "ru": "Прозрачность", "uk": "Прозорість"}, "t1": {"fr": "Le contrat <strong>n'a pas été audité</strong>.", "en": "The contract <strong>has not been audited</strong>.", "es": "El contrato <strong>no ha sido auditado</strong>.", "ru": "Контракт <strong>не проходил аудит</strong>.", "uk": "Контракт <strong>не проходив аудит</strong>."}, "t2": {"fr": "Le créateur détient la majorité du supply en circulation.", "en": "The creator holds most of the circulating supply.", "es": "El creador posee la mayor parte del suministro en circulación.", "ru": "Создатель владеет большей частью токенов в обращении.", "uk": "Творець володіє більшою частиною токенів в обігу."}, "t3": {"fr": "Le propriétaire du contrat peut encore créer de nouveaux tokens, jusqu'au maximum de 1 000 000 000.", "en": "The contract owner can still create new tokens, up to the maximum of 1,000,000,000.", "es": "El propietario del contrato todavía puede crear nuevos tokens, hasta el máximo de 1 000 000 000.", "ru": "Владелец контракта всё ещё может создавать новые токены, но не более 1 000 000 000.", "uk": "Власник контракту ще може створювати нові токени, але не більше ніж 1 000 000 000."}, "t4": {"fr": "Il n'existe pas de pool de liquidité à ce jour.", "en": "There is no liquidity pool at this time.", "es": "Por ahora no existe ningún pool de liquidez.", "ru": "Пула ликвидности на данный момент нет.", "uk": "Пулу ліквідності наразі немає."}, "t5": {"fr": "Ce projet ne promet aucune valeur, aucun prix et aucun rendement. Rien sur ce site n'est un conseil financier.", "en": "This project promises no value, no price and no return. Nothing on this site is financial advice.", "es": "Este proyecto no promete ningún valor, precio ni rendimiento. Nada en este sitio es asesoramiento financiero.", "ru": "Проект не обещает никакой стоимости, цены или доходности. Ничто на этом сайте не является финансовым советом.", "uk": "Проєкт не обіцяє жодної вартості, ціни чи прибутку. Ніщо на цьому сайті не є фінансовою порадою."}, "t6": {"fr": "Nous ne contactons jamais personne en privé pour vendre des tokens, les lister sur un exchange ou demander des clés de wallet. Tout message de ce type est une arnaque.", "en": "We never contact anyone privately to sell tokens, list them on an exchange or ask for wallet keys. Any such message is a scam.", "es": "Nunca contactamos a nadie en privado para vender tokens, listarlos en un exchange o pedir claves de monedero. Cualquier mensaje así es una estafa.", "ru": "Мы никогда не пишем в личные сообщения, чтобы продать токены, разместить их на бирже или попросить ключи от кошелька. Любое такое сообщение — мошенничество.", "uk": "Ми ніколи не пишемо в особисті повідомлення, щоб продати токени, розмістити їх на біржі чи попросити ключі від гаманця. Будь-яке таке повідомлення — шахрайство."}, "rm_h": {"fr": "Feuille de route", "en": "Roadmap", "es": "Hoja de ruta", "ru": "Дорожная карта", "uk": "Дорожня карта"}, "rm_note": {"fr": "Cette feuille de route est indicative. Aucune étape n'est considérée comme réalisée, sauf mention contraire. Aucun prix, listing ou rendement n'est garanti.", "en": "This roadmap is indicative. No step is considered done unless marked. No price, listing or return is guaranteed.", "es": "Esta hoja de ruta es indicativa. Ninguna etapa se considera completada salvo que se indique. No se garantiza ningún precio, listado ni rendimiento.", "ru": "Дорожная карта носит ориентировочный характер. Этап не считается выполненным, если это не указано. Цена, листинг или доходность не гарантируются.", "uk": "Дорожня карта є орієнтовною. Етап не вважається виконаним, якщо це не зазначено. Ціна, лістинг чи прибуток не гарантуються."}, "rm_now": {"fr": "EN COURS", "en": "IN PROGRESS", "es": "EN CURSO", "ru": "В ПРОЦЕССЕ", "uk": "ТРИВАЄ"}, "q4t": {"fr": "Présence et transparence", "en": "Presence and transparency", "es": "Presencia y transparencia", "ru": "Присутствие и прозрачность", "uk": "Присутність і прозорість"}, "q4a": {"fr": "Contrat sur Ethereum mainnet", "en": "Contract on Ethereum mainnet", "es": "Contrato en Ethereum mainnet", "ru": "Контракт в Ethereum mainnet", "uk": "Контракт в Ethereum mainnet"}, "q4b": {"fr": "Code public sous licence MIT", "en": "Public code under MIT licence", "es": "Código público bajo licencia MIT", "ru": "Открытый код под лицензией MIT", "uk": "Відкритий код під ліцензією MIT"}, "q4c": {"fr": "Site officiel et contact", "en": "Official website and contact", "es": "Sitio oficial y contacto", "ru": "Официальный сайт и контакты", "uk": "Офіційний сайт і контакти"}, "q4d": {"fr": "Répartition du supply sur le site", "en": "Supply distribution on the website", "es": "Distribución del suministro en el sitio", "ru": "Распределение токенов на сайте", "uk": "Розподіл токенів на сайті"}, "q4e": {"fr": "Demande Etherscan en attente", "en": "Etherscan request pending", "es": "Solicitud a Etherscan pendiente", "ru": "Запрос в Etherscan на рассмотрении", "uk": "Запит до Etherscan на розгляді"}, "q1t": {"fr": "Sécurité", "en": "Security", "es": "Seguridad", "ru": "Безопасность", "uk": "Безпека"}, "q1a": {"fr": "Authentification à deux facteurs", "en": "Two-factor authentication", "es": "Autenticación de dos factores", "ru": "Двухфакторная аутентификация", "uk": "Двофакторна автентифікація"}, "q1b": {"fr": "Préparation de l'audit", "en": "Audit preparation", "es": "Preparación de la auditoría", "ru": "Подготовка к аудиту", "uk": "Підготовка до аудиту"}, "q1c": {"fr": "Réponses à Etherscan", "en": "Replies to Etherscan", "es": "Respuestas a Etherscan", "ru": "Ответы Etherscan", "uk": "Відповіді Etherscan"}, "q2t": {"fr": "Vérification", "en": "Verification", "es": "Verificación", "ru": "Проверка", "uk": "Перевірка"}, "q2a": {"fr": "Relecture indépendante du contrat", "en": "Independent contract review", "es": "Revisión independiente del contrato", "ru": "Независимая проверка контракта", "uk": "Незалежна перевірка контракту"}, "q2b": {"fr": "Publication du rapport d'audit", "en": "Audit report publication", "es": "Publicación del informe de auditoría", "ru": "Публикация отчёта об аудите", "uk": "Публікація звіту про аудит"}, "q2c": {"fr": "Gestion de la trésorerie", "en": "Treasury management", "es": "Gestión de la tesorería", "ru": "Управление казной", "uk": "Управління казною"}, "q3t": {"fr": "Information", "en": "Information", "es": "Información", "ru": "Информация", "uk": "Інформація"}, "q3a": {"fr": "Calendrier de mises à jour", "en": "Update schedule", "es": "Calendario de actualizaciones", "ru": "График обновлений", "uk": "Графік оновлень"}, "q3b": {"fr": "Ajout à MetaMask", "en": "Adding to MetaMask", "es": "Añadir a MetaMask", "ru": "Добавление в MetaMask", "uk": "Додавання до MetaMask"}, "q3c": {"fr": "Étude des frais, après audit", "en": "Fee study, after audit", "es": "Estudio de comisiones, tras la auditoría", "ru": "Изучение комиссий после аудита", "uk": "Вивчення комісій після аудиту"}, "q5t": {"fr": "Cadre et bilan", "en": "Framework and review", "es": "Marco y balance", "ru": "Правовая база и итоги", "uk": "Правова база й підсумки"}, "q5a": {"fr": "Obligations légales par pays", "en": "Legal obligations by country", "es": "Obligaciones legales por país", "ru": "Правовые требования по странам", "uk": "Правові вимоги за країнами"}, "q5b": {"fr": "Bilan annuel", "en": "Annual review", "es": "Balance anual", "ru": "Годовой отчёт", "uk": "Річний звіт"}, "q5c": {"fr": "Mise à jour de cette feuille", "en": "Update of this roadmap", "es": "Actualización de esta hoja", "ru": "Обновление этой карты", "uk": "Оновлення цієї карти"}, "rm_det": {"fr": "Détails : <a href=\"roadmap.md\">roadmap.md</a>", "en": "Details (in French): <a href=\"roadmap.md\">roadmap.md</a>", "es": "Detalles (en francés): <a href=\"roadmap.md\">roadmap.md</a>", "ru": "Подробнее (на французском): <a href=\"roadmap.md\">roadmap.md</a>", "uk": "Докладніше (французькою): <a href=\"roadmap.md\">roadmap.md</a>"}, "docs_h": {"fr": "Documents", "en": "Documents", "es": "Documentos", "ru": "Документы", "uk": "Документи"}, "d1": {"fr": "Spécification", "en": "Specification (in French)", "es": "Especificación (en francés)", "ru": "Спецификация (на французском)", "uk": "Специфікація (французькою)"}, "d2": {"fr": "Architecture", "en": "Architecture (in French)", "es": "Arquitectura (en francés)", "ru": "Архитектура (на французском)", "uk": "Архітектура (французькою)"}, "d3": {"fr": "Sécurité et vérification", "en": "Security and verification (in French)", "es": "Seguridad y verificación (en francés)", "ru": "Безопасность и проверка (на французском)", "uk": "Безпека й перевірка (французькою)"}, "d4": {"fr": "Code source sur GitHub", "en": "Source code on GitHub", "es": "Código fuente en GitHub", "ru": "Исходный код на GitHub", "uk": "Вихідний код на GitHub"}, "off_h": {"fr": "Comptes officiels", "en": "Official accounts", "es": "Cuentas oficiales", "ru": "Официальные аккаунты", "uk": "Офіційні акаунти"}, "off_p": {"fr": "Volria n'existe que sur ces comptes :", "en": "Volria exists only on these accounts:", "es": "Volria solo existe en estas cuentas:", "ru": "Volria существует только в этих аккаунтах:", "uk": "Volria існує лише в цих акаунтах:"}, "o_site": {"fr": "Site", "en": "Website", "es": "Sitio web", "ru": "Сайт", "uk": "Сайт"}, "o_mail": {"fr": "E-mail", "en": "Email", "es": "Correo", "ru": "Эл. почта", "uk": "Ел. пошта"}, "o_quests": {"fr": "Quêtes Volria", "en": "Volria quests", "es": "Misiones Volria", "ru": "Задания Volria", "uk": "Завдання Volria"}, "o_code": {"fr": "Code source", "en": "Source code", "es": "Código fuente", "ru": "Исходный код", "uk": "Вихідний код"}, "off_warn": {"fr": "⚠️ Tout autre compte qui se présente comme Volria est faux. Volria ne t'écrira jamais en privé, ne vend rien et ne te demandera jamais ta phrase secrète.", "en": "⚠️ Any other account claiming to be Volria is fake. Volria will never message you privately, sells nothing and will never ask for your secret phrase.", "es": "⚠️ Cualquier otra cuenta que diga ser Volria es falsa. Volria nunca te escribirá en privado, no vende nada y nunca te pedirá tu frase secreta.", "ru": "⚠️ Любой другой аккаунт, выдающий себя за Volria, — подделка. Volria никогда не напишет вам в личные сообщения, ничего не продаёт и никогда не попросит вашу секретную фразу.", "uk": "⚠️ Будь-який інший акаунт, що видає себе за Volria, — підробка. Volria ніколи не напише вам в особисті повідомлення, нічого не продає і ніколи не попросить вашу секретну фразу."}, "contact_h": {"fr": "Contact", "en": "Contact", "es": "Contacto", "ru": "Контакты", "uk": "Контакти"}, "contact_p": {"fr": "Pour toute question officielle : <a href=\"mailto:contact@volria.online\">contact@volria.online</a>.", "en": "For any official question: <a href=\"mailto:contact@volria.online\">contact@volria.online</a>.", "es": "Para cualquier pregunta oficial: <a href=\"mailto:contact@volria.online\">contact@volria.online</a>.", "ru": "По официальным вопросам: <a href=\"mailto:contact@volria.online\">contact@volria.online</a>.", "uk": "З офіційних питань: <a href=\"mailto:contact@volria.online\">contact@volria.online</a>."}, "footer": {"fr": "VOLRIA est un projet sous licence MIT. Voir le fichier LICENSE du dépôt.", "en": "VOLRIA is a project under the MIT licence. See the LICENSE file in the repository.", "es": "VOLRIA es un proyecto bajo licencia MIT. Consulta el archivo LICENSE del repositorio.", "ru": "VOLRIA — проект под лицензией MIT. См. файл LICENSE в репозитории.", "uk": "VOLRIA — проєкт під ліцензією MIT. Див. файл LICENSE у репозиторії."}, "a_hero": {"fr": "Pièce VOLRIA en 3D, entourée de blocs", "en": "3D VOLRIA coin surrounded by blocks", "es": "Moneda VOLRIA en 3D rodeada de bloques", "ru": "3D-монета VOLRIA в окружении блоков", "uk": "3D-монета VOLRIA в оточенні блоків"}, "a_logo": {"fr": "Logo VOLRIA", "en": "VOLRIA logo", "es": "Logotipo de VOLRIA", "ru": "Логотип VOLRIA", "uk": "Логотип VOLRIA"}, "m_nowallet": {"fr": "Aucun portefeuille détecté. Installe MetaMask, ou copie l'adresse ci-dessus et importe le jeton à la main.", "en": "No wallet detected. Install MetaMask, or copy the address above and import the token manually.", "es": "No se detectó ningún monedero. Instala MetaMask o copia la dirección de arriba e importa el token manualmente.", "ru": "Кошелёк не найден. Установите MetaMask или скопируйте адрес выше и добавьте токен вручную.", "uk": "Гаманець не знайдено. Встановіть MetaMask або скопіюйте адресу вище й додайте токен вручну."}, "m_chain": {"fr": "Passe ton portefeuille sur le réseau Ethereum principal, puis réessaie.", "en": "Switch your wallet to the Ethereum main network, then try again.", "es": "Cambia tu monedero a la red principal de Ethereum y vuelve a intentarlo.", "ru": "Переключите кошелёк на основную сеть Ethereum и попробуйте снова.", "uk": "Перемкніть гаманець на основну мережу Ethereum і спробуйте знову."}, "m_added": {"fr": "VOLRIA a été ajouté à ton portefeuille.", "en": "VOLRIA has been added to your wallet.", "es": "VOLRIA se ha añadido a tu monedero.", "ru": "VOLRIA добавлен в ваш кошелёк.", "uk": "VOLRIA додано до вашого гаманця."}, "m_cancel": {"fr": "Ajout annulé.", "en": "Cancelled.", "es": "Cancelado.", "ru": "Добавление отменено.", "uk": "Додавання скасовано."}, "m_refused": {"fr": "Le portefeuille a refusé la demande. Tu peux importer le jeton à la main avec l'adresse.", "en": "The wallet refused the request. You can import the token manually with the address.", "es": "El monedero rechazó la solicitud. Puedes importar el token manualmente con la dirección.", "ru": "Кошелёк отклонил запрос. Вы можете добавить токен вручную по адресу.", "uk": "Гаманець відхилив запит. Ви можете додати токен вручну за адресою."}, "m_copied": {"fr": "Adresse copiée.", "en": "Address copied.", "es": "Dirección copiada.", "ru": "Адрес скопирован.", "uk": "Адресу скопійовано."}, "m_copyfail": {"fr": "Copie impossible : sélectionne l'adresse et copie-la à la main.", "en": "Copy failed: select the address and copy it manually.", "es": "No se pudo copiar: selecciona la dirección y cópiala manualmente.", "ru": "Не удалось скопировать: выделите адрес и скопируйте вручную.", "uk": "Не вдалося скопіювати: виділіть адресу й скопіюйте вручну."}};
+  var LANGS = ["fr", "en", "es", "ru", "uk"];
+  var LANG = "fr";
+  function T(k) { var e = I18N[k]; return e ? (e[LANG] || e.fr) : k; }
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0) l = "fr";
+    LANG = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.innerHTML = T(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.setAttribute("alt", T(el.getAttribute("data-i18n-alt"))); });
+    document.querySelectorAll(".lang-switch button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
+    var m = document.getElementById("wallet-msg"); if (m) { m.textContent = ""; m.className = "wallet-msg"; }
+    try { localStorage.setItem("volria-lang", l); } catch (e) {}
+  }
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (!l) { try { l = localStorage.getItem("volria-lang"); } catch (e) {} }
+    if (!l) { l = ((navigator.languages && navigator.languages[0]) || navigator.language || "fr").slice(0, 2).toLowerCase(); }
+    setLang(l);
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+  })();
+</script>
 <script>
   (function () {
     var TOKEN = {
@@ -338,31 +382,31 @@
     document.getElementById("add-metamask").addEventListener("click", async function () {
       var eth = window.ethereum;
       if (!eth) {
-        say("Aucun portefeuille détecté. Installe MetaMask, ou copie l'adresse ci-dessus et importe le jeton à la main.", "err");
+        say(T("m_nowallet"), "err");
         return;
       }
       try {
         var chainId = await eth.request({ method: "eth_chainId" });
         if (chainId !== MAINNET) {
-          say("Passe ton portefeuille sur le réseau Ethereum principal, puis réessaie.", "err");
+          say(T("m_chain"), "err");
           return;
         }
         var added = await eth.request({
           method: "wallet_watchAsset",
           params: { type: "ERC20", options: TOKEN }
         });
-        say(added ? "VOLRIA a été ajouté à ton portefeuille." : "Ajout annulé.", added ? "ok" : "");
+        say(added ? T("m_added") : T("m_cancel"), added ? "ok" : "");
       } catch (e) {
-        say(e && e.code === 4001 ? "Ajout annulé." : "Le portefeuille a refusé la demande. Tu peux importer le jeton à la main avec l'adresse.", "err");
+        say(e && e.code === 4001 ? T("m_cancel") : T("m_refused"), "err");
       }
     });
 
     document.getElementById("copy-address").addEventListener("click", async function () {
       try {
         await navigator.clipboard.writeText(TOKEN.address);
-        say("Adresse copiée.", "ok");
+        say(T("m_copied"), "ok");
       } catch (e) {
-        say("Copie impossible : sélectionne l'adresse et copie-la à la main.", "err");
+        say(T("m_copyfail"), "err");
       }
     });
   })();
