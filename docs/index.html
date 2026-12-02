@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W/j5T1Ezrpz3GdNoLxiYnH8mypWtqx+Rqaj8Qma15HY=' 'sha256-TvTeqslTI4GwPnCHhQ71nPVZuDSJwY3A/Tn3RGF1cTY=' 'sha256-LfTw7bQ6deapO1cn/eWzUttXqNSlqUM6TXjT198CnJY=' 'sha256-OHX04lCMiJIwRcG3APg6THxk42aZYzvPZAvSirMM4y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.coingecko.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cyNr8YuOtGilc+PBXE6BEV9ibdRfyB1HM9tPIp3OaVo=' 'sha256-TvTeqslTI4GwPnCHhQ71nPVZuDSJwY3A/Tn3RGF1cTY=' 'sha256-LfTw7bQ6deapO1cn/eWzUttXqNSlqUM6TXjT198CnJY=' 'sha256-OHX04lCMiJIwRcG3APg6THxk42aZYzvPZAvSirMM4y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.coingecko.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VOLRIA</title>
@@ -203,8 +203,16 @@
     @media (prefers-reduced-motion: reduce) { .tk-run { animation: none; } }
     @media (max-width: 560px) { .mk { font-size: 11px; padding: 4px 7px; } .mk small { display: none; } }
     footer { color: var(--muted); font-size: 0.9rem; text-align: center; padding-top: 16px; }
-      .slot-machine { margin: 14px 0; padding: 18px; border-radius: 18px; border: 3px solid #d9a21c; background: linear-gradient(#1a1204, #0a0f26); text-align: center; }
-    .slot-reels { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+      .slot-machine { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0; padding: 18px; border-radius: 18px; border: 3px solid #d9a21c; background: linear-gradient(#1a1204, #0a0f26); text-align: center; }
+    .lever { flex: none; width: 54px; height: 150px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .lever svg { width: 100%; height: 100%; overflow: visible; }
+    .lever .ball { transition: transform .2s ease; }
+    .lever .stick { transform-box: fill-box; transform-origin: bottom; transition: transform .2s ease; }
+    .lever.pulled .ball { transform: translateY(76px); }
+    .lever.pulled .stick { transform: scaleY(.3); }
+    .lever:disabled { cursor: default; }
+    .lever:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
+    .slot-reels { display: flex; justify-content: center; gap: 10px; flex: 1; }
     .reel { width: 30%; max-width: 130px; aspect-ratio: 100/120; border-radius: 12px; border: 3px solid #111; background: #fff6dc; display: grid; place-items: center; }
     .reel svg { width: 90%; height: 90%; }
     #slot-out { min-height: 3.2em; margin-top: 8px; text-align: center; }
@@ -254,6 +262,21 @@
       </div>
     </div>
     <p class="hero-hint" data-i18n="hint">Fais glisser pour tourner la pièce · prix en direct des grandes cryptos (CoinGecko), à titre d'information</p>
+  </section>
+
+  <section class="card" id="slot" aria-labelledby="slot-h">
+    <h2 id="slot-h">La machine qui perd</h2>
+    <p id="slot-sub"></p>
+    <div class="slot-machine">
+      <div class="slot-reels"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
+      <button type="button" class="lever" id="slot-spin" aria-label="Tirer le levier" title="Tirer le levier">
+        <svg viewBox="0 0 60 170" aria-hidden="true"><rect x="8" y="150" width="44" height="14" rx="6" fill="#555" stroke="#111" stroke-width="3"/><rect class="stick" x="25" y="40" width="10" height="112" rx="4" fill="#9aa0ab" stroke="#111" stroke-width="3"/><g class="ball"><circle cx="30" cy="30" r="22" fill="#c0392b" stroke="#111" stroke-width="3"/><circle cx="23" cy="22" r="6" fill="#ff8a7a" opacity=".8"/></g></svg>
+      </button>
+    </div>
+    <div id="slot-out" role="status" aria-live="polite"></div>
+    <p class="slot-small" id="slot-odds"></p>
+    <p class="slot-small" id="slot-stats"></p>
+    <p class="slot-small" id="slot-foot"></p>
   </section>
 
   <section class="card">
@@ -351,19 +374,6 @@
       <li><a href="securite.md" data-i18n="d3">Sécurité et vérification</a></li>
       <li><a href="https://github.com/Maxchomakh/volria" data-i18n="d4">Code source sur GitHub</a></li>
     </ul>
-  </section>
-
-  <section class="card" id="slot" aria-labelledby="slot-h">
-    <h2 id="slot-h">La machine qui perd</h2>
-    <p id="slot-sub"></p>
-    <div class="slot-machine">
-      <div class="slot-reels"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
-      <button type="button" class="btn btn-primary" id="slot-spin">Tirer le levier</button>
-    </div>
-    <div id="slot-out" role="status" aria-live="polite"></div>
-    <p class="slot-small" id="slot-odds"></p>
-    <p class="slot-small" id="slot-stats"></p>
-    <p class="slot-small" id="slot-foot"></p>
   </section>
 
   <section class="card">
@@ -792,6 +802,7 @@
   }
   function spin() {
     if (busy) return; busy = true; btn.disabled = true; out.textContent = "";
+    btn.classList.add("pulled"); setTimeout(function () { btn.classList.remove("pulled"); }, 450);
     var o = outcome(), done = 0;
     for (var i = 0; i < 3; i++) (function (i) {
       var iv = setInterval(function () { show(i, pick(ALL)); }, 70);
@@ -801,7 +812,7 @@
   function ui() {
     var t = T[lang()];
     document.getElementById("slot-h").textContent = t.h; document.getElementById("slot-sub").textContent = t.sub;
-    btn.textContent = t.spin; document.getElementById("slot-odds").textContent = t.odds; document.getElementById("slot-foot").textContent = t.foot; stats();
+    btn.setAttribute("aria-label", t.spin); btn.title = t.spin; document.getElementById("slot-odds").textContent = t.odds; document.getElementById("slot-foot").textContent = t.foot; stats();
   }
   btn.addEventListener("click", spin);
   ["donkey", "goat", "coin"].forEach(function (s, i) { show(i, s); });
