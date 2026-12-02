@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BXpQopkGMivGnlBjfSCfoZztUovmodjCtb6b8eFaitE=' 'sha256-TvTeqslTI4GwPnCHhQ71nPVZuDSJwY3A/Tn3RGF1cTY=' 'sha256-LfTw7bQ6deapO1cn/eWzUttXqNSlqUM6TXjT198CnJY=' 'sha256-OHX04lCMiJIwRcG3APg6THxk42aZYzvPZAvSirMM4y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.coingecko.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BHpSpNSxbldFuJWokfHsyFAJ0SZr3DNWDnvL53zhcic=' 'sha256-TvTeqslTI4GwPnCHhQ71nPVZuDSJwY3A/Tn3RGF1cTY=' 'sha256-LfTw7bQ6deapO1cn/eWzUttXqNSlqUM6TXjT198CnJY=' 'sha256-OHX04lCMiJIwRcG3APg6THxk42aZYzvPZAvSirMM4y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.coingecko.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VOLRIA</title>
@@ -222,10 +222,6 @@
     .slot-win { font-size: 1.5rem; font-weight: 800; color: #ffd54a; }
     .slot-sub, .slot-why, .slot-q { color: var(--muted); }
     .slot-q { font-weight: 700; color: var(--text); }
-    .slot-opts { display: grid; gap: 8px; margin-top: 8px; }
-    .slot-opts .btn { text-align: left; }
-    .slot-ok { border-color: #34d399 !important; }
-    .slot-ko { border-color: #f87171 !important; }
     .slot-small { margin: 6px 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -735,77 +731,54 @@
 <script>
 (function () {
   var T = {
-    fr: { h: "La machine qui perd", sub: "Tire le levier. Presque tout le monde perd, comme dans un vrai casino.", spin: "Tirer le levier", lose: "PERDU !", gamsub: "La maison gagne toujours.", funny: ["Tête d'âne ! Tu as perdu, tête de mule.", "Tête de chèvre ! Même la chèvre a plus de chance que toi.", "Âne ou chèvre ? Dans les deux cas, tu perds."], jack: "JACKPOT ! +10 pièces virtuelles", jackn: "Ce sont des points du jeu, pas de vrais tokens VOLRIA. Rien à réclamer, aucun wallet.", qh: "Question piège : laquelle est une arnaque ?", right: "Bravo ! ", wrong: "Raté. ", stats: "Tirages : {n} · perdus : {l} · pièces virtuelles : {c}", foot: "Jeu gratuit, sans argent, sans wallet. Les pièces sont virtuelles et sans valeur.",
-      q: [{ o: ["« Donne-moi ta seed phrase pour recevoir ton gain »", "« Vérifie l'adresse sur le site officiel »", "« Ne partage jamais ta phrase secrète »"], w: "Personne de sérieux ne demande ta seed phrase." }, { o: ["« +300 % garanti en 24 h, investis maintenant »", "« Aucun rendement n'est garanti »", "« Lis le code avant d'investir »"], w: "Un rendement garanti n'existe pas." }, { o: ["« Plus que 5 minutes, envoie tes fonds ! »", "« Prends ton temps pour vérifier »", "« Un doute ? Demande sur le compte officiel »"], w: "L'urgence est un classique des arnaques." }] },
-    en: { h: "The machine that loses", sub: "Pull the lever. Almost everyone loses, just like in a real casino.", spin: "Pull the lever", lose: "YOU LOST!", gamsub: "The house always wins.", funny: ["Donkey head! You lost, stubborn as a mule.", "Goat head! Even the goat has better luck than you.", "Donkey or goat? Either way, you lose."], jack: "JACKPOT! +10 virtual coins", jackn: "These are game points, not real VOLRIA tokens. Nothing to claim, no wallet.", qh: "Trap question: which one is a scam?", right: "Well done! ", wrong: "Wrong. ", stats: "Spins: {n} · lost: {l} · virtual coins: {c}", foot: "Free game, no money, no wallet. Coins are virtual and worthless.",
-      q: [{ o: ["\"Give me your seed phrase to receive your prize\"", "\"Check the address on the official site\"", "\"Never share your secret phrase\""], w: "No serious party ever asks for your seed phrase." }, { o: ["\"+300% guaranteed in 24h, invest now\"", "\"No return is guaranteed\"", "\"Read the code before investing\""], w: "A guaranteed return does not exist." }, { o: ["\"Only 5 minutes left, send your funds!\"", "\"Take your time to verify\"", "\"Doubt? Ask on the official account\""], w: "Urgency is a classic scam tactic." }] },
-    es: { h: "La máquina que pierde", sub: "Tira de la palanca. Casi todos pierden, como en un casino de verdad.", spin: "Tirar de la palanca", lose: "¡PERDISTE!", gamsub: "La casa siempre gana.", funny: ["¡Cabeza de burro! Perdiste, terco como una mula.", "¡Cabeza de cabra! Hasta la cabra tiene más suerte que tú.", "¿Burro o cabra? De las dos formas, pierdes."], jack: "¡JACKPOT! +10 monedas virtuales", jackn: "Son puntos del juego, no tokens VOLRIA reales. Nada que reclamar, sin monedero.", qh: "Pregunta trampa: ¿cuál es una estafa?", right: "¡Bien! ", wrong: "Fallaste. ", stats: "Tiradas: {n} · perdidas: {l} · monedas virtuales: {c}", foot: "Juego gratis, sin dinero, sin monedero. Las monedas son virtuales y sin valor.",
-      q: [{ o: ["«Dame tu frase semilla para recibir tu premio»", "«Verifica la dirección en el sitio oficial»", "«Nunca compartas tu frase secreta»"], w: "Nadie serio te pide nunca tu frase semilla." }, { o: ["«+300 % garantizado en 24 h, invierte ya»", "«Ningún rendimiento está garantizado»", "«Lee el código antes de invertir»"], w: "Un rendimiento garantizado no existe." }, { o: ["«¡Solo quedan 5 minutos, envía tus fondos!»", "«Tómate tu tiempo para verificar»", "«¿Dudas? Pregunta en la cuenta oficial»"], w: "La urgencia es un clásico de las estafas." }] },
-    ru: { h: "Машина, которая проигрывает", sub: "Потяните рычаг. Почти все проигрывают, как в настоящем казино.", spin: "Потянуть рычаг", lose: "ПРОИГРЫШ!", gamsub: "Казино всегда в выигрыше.", funny: ["Голова осла! Вы проиграли, упрямый как осёл.", "Голова козла! Даже у козла больше везения, чем у вас.", "Осёл или козёл? В любом случае вы проиграли."], jack: "ДЖЕКПОТ! +10 виртуальных монет", jackn: "Это очки игры, а не настоящие токены VOLRIA. Требовать нечего, кошелёк не нужен.", qh: "Вопрос-ловушка: что из этого мошенничество?", right: "Верно! ", wrong: "Неверно. ", stats: "Попыток: {n} · проигрышей: {l} · виртуальных монет: {c}", foot: "Бесплатная игра, без денег и без кошелька. Монеты виртуальные и ничего не стоят.",
-      q: [{ o: ["«Дайте вашу seed-фразу, чтобы получить приз»", "«Проверьте адрес на официальном сайте»", "«Никогда не сообщайте секретную фразу»"], w: "Серьёзные организации никогда не просят seed-фразу." }, { o: ["«+300 % гарантированно за 24 часа, вкладывайте сейчас»", "«Доходность не гарантируется»", "«Прочитайте код перед вложением»"], w: "Гарантированной доходности не бывает." }, { o: ["«Осталось 5 минут, отправьте средства!»", "«Не спешите, проверьте всё»", "«Сомневаетесь? Спросите в официальном аккаунте»"], w: "Спешка — классический приём мошенников." }] },
-    uk: { h: "Машина, яка програє", sub: "Потягніть важіль. Майже всі програють, як у справжньому казино.", spin: "Потягнути важіль", lose: "ПРОГРАШ!", gamsub: "Казино завжди у виграші.", funny: ["Голова осла! Ви програли, впертий як осел.", "Голова цапа! Навіть у цапа більше щастя, ніж у вас.", "Осел чи цап? У будь-якому разі ви програли."], jack: "ДЖЕКПОТ! +10 віртуальних монет", jackn: "Це бали гри, а не справжні токени VOLRIA. Нічого вимагати, гаманець не потрібен.", qh: "Питання-пастка: що з цього шахрайство?", right: "Вірно! ", wrong: "Невірно. ", stats: "Спроб: {n} · програшів: {l} · віртуальних монет: {c}", foot: "Безкоштовна гра, без грошей і без гаманця. Монети віртуальні й нічого не варті.",
-      q: [{ o: ["«Дайте вашу seed-фразу, щоб отримати приз»", "«Перевірте адресу на офіційному сайті»", "«Ніколи не повідомляйте секретну фразу»"], w: "Серйозні організації ніколи не просять seed-фразу." }, { o: ["«+300 % гарантовано за 24 години, вкладайте зараз»", "«Дохідність не гарантується»", "«Прочитайте код перед вкладенням»"], w: "Гарантованої дохідності не буває." }, { o: ["«Лишилось 5 хвилин, надішліть кошти!»", "«Не поспішайте, перевірте все»", "«Сумніваєтесь? Запитайте в офіційному акаунті»"], w: "Поспіх — класичний прийом шахраїв." }] }
+    fr: { h: "La machine qui perd", sub: "Tire le levier. Presque tout le monde perd, comme dans un vrai casino.", lose: "PERDU !", gamsub: "La maison gagne toujours.", win: "SÉRIE {t} ! +{p} pièces virtuelles", winn: "Ce sont des points du jeu, pas de vrais tokens. Rien à réclamer, aucun wallet.", near: "Presque ! Deux {t}. Les casinos adorent le « presque gagné » : il pousse à rejouer.", stats: "Tirages : {n} · perdus : {l} · pièces virtuelles : {c}", foot: "Jeu gratuit, sans argent, sans wallet. Les pièces sont virtuelles et sans valeur.", spin: "Tirer le levier" },
+    en: { h: "The machine that loses", sub: "Pull the lever. Almost everyone loses, just like in a real casino.", lose: "YOU LOST!", gamsub: "The house always wins.", win: "{t} SET! +{p} virtual coins", winn: "These are game points, not real tokens. Nothing to claim, no wallet.", near: "Almost! Two {t}. Casinos love the \"near miss\": it makes you play again.", stats: "Spins: {n} · lost: {l} · virtual coins: {c}", foot: "Free game, no money, no wallet. Coins are virtual and worthless.", spin: "Pull the lever" },
+    es: { h: "La máquina que pierde", sub: "Tira de la palanca. Casi todos pierden, como en un casino de verdad.", lose: "¡PERDISTE!", gamsub: "La casa siempre gana.", win: "¡SERIE DE {t}! +{p} monedas virtuales", winn: "Son puntos del juego, no tokens reales. Nada que reclamar, sin monedero.", near: "¡Casi! Dos {t}. A los casinos les encanta el «casi ganas»: te empuja a jugar otra vez.", stats: "Tiradas: {n} · perdidas: {l} · monedas virtuales: {c}", foot: "Juego gratis, sin dinero, sin monedero. Las monedas son virtuales y sin valor.", spin: "Tirar de la palanca" },
+    ru: { h: "Машина, которая проигрывает", sub: "Потяните рычаг. Почти все проигрывают, как в настоящем казино.", lose: "ПРОИГРЫШ!", gamsub: "Казино всегда в выигрыше.", win: "СЕРИЯ {t}! +{p} виртуальных монет", winn: "Это очки игры, а не настоящие токены. Требовать нечего, кошелёк не нужен.", near: "Почти! Две {t}. Казино любят «почти выиграл»: это заставляет играть снова.", stats: "Попыток: {n} · проигрышей: {l} · виртуальных монет: {c}", foot: "Бесплатная игра, без денег и без кошелька. Монеты виртуальные и ничего не стоят.", spin: "Потянуть рычаг" },
+    uk: { h: "Машина, яка програє", sub: "Потягніть важіль. Майже всі програють, як у справжньому казино.", lose: "ПРОГРАШ!", gamsub: "Казино завжди у виграші.", win: "СЕРІЯ {t}! +{p} віртуальних монет", winn: "Це бали гри, а не справжні токени. Нічого вимагати, гаманець не потрібен.", near: "Майже! Дві {t}. Казино люблять «майже виграв»: це змушує грати знову.", stats: "Спроб: {n} · програшів: {l} · віртуальних монет: {c}", foot: "Безкоштовна гра, без грошей і без гаманця. Монети віртуальні й нічого не варті.", spin: "Потягнути важіль" }
   };
   var G = "GAMBLING BREAKS YOUR LIFE";
-  var SYM = {
-    coin: '<circle cx="50" cy="60" r="38" fill="#ffd54a" stroke="#111" stroke-width="5"/><circle cx="50" cy="60" r="28" fill="none" stroke="#b8860b" stroke-width="3"/><text x="50" y="76" font-size="44" font-weight="bold" text-anchor="middle" fill="#111">V</text>',
-    donkey: '<g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M28,38 L16,2 Q36,0 42,32 Z" fill="#8b8f99"/><path d="M72,38 L84,2 Q64,0 58,32 Z" fill="#8b8f99"/><path d="M24,36 Q50,24 76,36 Q80,84 64,104 Q50,110 36,104 Q20,84 24,36 Z" fill="#9aa0ab"/><ellipse cx="50" cy="88" rx="17" ry="15" fill="#e9dfd0"/><circle cx="43" cy="90" r="2.5" fill="#111"/><circle cx="57" cy="90" r="2.5" fill="#111"/><circle cx="38" cy="58" r="4" fill="#fff"/><circle cx="62" cy="58" r="4" fill="#fff"/><circle cx="38" cy="59" r="2" fill="#111"/><circle cx="62" cy="59" r="2" fill="#111"/></g>',
-    goat: '<g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M38,34 Q22,6 42,2 Q34,16 44,34" fill="#d9c9a3"/><path d="M62,34 Q78,6 58,2 Q66,16 56,34" fill="#d9c9a3"/><path d="M28,44 L2,46 L26,58 Z" fill="#cfc3ad"/><path d="M72,44 L98,46 L74,58 Z" fill="#cfc3ad"/><path d="M28,36 Q50,28 72,36 Q76,80 62,100 Q50,104 38,100 Q24,80 28,36 Z" fill="#f1ead9"/><path d="M45,102 Q50,118 55,102" fill="#f1ead9"/><ellipse cx="50" cy="84" rx="14" ry="11" fill="#f6efe0"/><circle cx="45" cy="85" r="2" fill="#111"/><circle cx="55" cy="85" r="2" fill="#111"/><ellipse cx="40" cy="58" rx="5" ry="2.5" fill="#ffd54a"/><ellipse cx="60" cy="58" rx="5" ry="2.5" fill="#ffd54a"/></g>',
-    p1: '<text x="50" y="62" font-size="24" font-weight="bold" text-anchor="middle" fill="#111">+300%</text><text x="50" y="84" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">100% SAFE</text>',
-    p2: '<text x="50" y="58" font-size="19" font-weight="bold" text-anchor="middle" fill="#111">SEED</text><text x="50" y="80" font-size="19" font-weight="bold" text-anchor="middle" fill="#111">PHRASE ?</text>',
-    p3: '<text x="50" y="58" font-size="26" font-weight="bold" text-anchor="middle" fill="#111">5 MIN</text><text x="50" y="80" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">URGENT !</text>'
+  var TOK = { // weight per reel (%), points for a triple, label
+    volria: { w: 3, p: 100, n: "VOLRIA" }, btc: { w: 5, p: 50, n: "BTC" }, eth: { w: 10, p: 20, n: "ETH" },
+    sol: { w: 30, p: 5, n: "SOL" }, doge: { w: 30, p: 5, n: "DOGE" }, dot: { w: 22, p: 10, n: "DOT" }
   };
-  var ALL = ["donkey", "goat", "coin", "p1", "p2", "p3"], ANI = ["donkey", "goat"], PH = ["p1", "p2", "p3"];
+  var KEYS = Object.keys(TOK);
+  var SYM = {
+    volria: '<circle cx="50" cy="60" r="38" fill="#ffd54a" stroke="#111" stroke-width="5"/><circle cx="50" cy="60" r="28" fill="none" stroke="#b8860b" stroke-width="3"/><text x="50" y="76" font-size="44" font-weight="bold" text-anchor="middle" fill="#111">V</text>',
+    btc: '<circle cx="50" cy="60" r="38" fill="#f7931a" stroke="#111" stroke-width="5"/><text x="50" y="76" font-size="46" font-weight="bold" text-anchor="middle" fill="#fff">B</text><rect x="42" y="24" width="3.5" height="12" fill="#fff"/><rect x="54" y="24" width="3.5" height="12" fill="#fff"/><rect x="42" y="84" width="3.5" height="12" fill="#fff"/><rect x="54" y="84" width="3.5" height="12" fill="#fff"/>',
+    eth: '<circle cx="50" cy="60" r="38" fill="#627eea" stroke="#111" stroke-width="5"/><polygon points="50,26 70,58 50,70 30,58" fill="#fff"/><polygon points="50,74 70,62 50,94 30,62" fill="#dfe6ff"/>',
+    sol: '<circle cx="50" cy="60" r="38" fill="#1a1033" stroke="#111" stroke-width="5"/><polygon points="34,36 72,36 66,46 28,46" fill="#19fb9b"/><polygon points="28,54 66,54 72,64 34,64" fill="#5ec8d4"/><polygon points="34,72 72,72 66,82 28,82" fill="#9945ff"/>',
+    doge: '<circle cx="50" cy="60" r="38" fill="#c2a633" stroke="#111" stroke-width="5"/><text x="50" y="76" font-size="46" font-weight="bold" text-anchor="middle" fill="#fff">Ð</text>',
+    dot: '<circle cx="50" cy="60" r="38" fill="#e6007a" stroke="#111" stroke-width="5"/><circle cx="50" cy="60" r="8" fill="#fff"/><circle cx="50" cy="38" r="5" fill="#fff"/><circle cx="50" cy="82" r="5" fill="#fff"/><circle cx="31" cy="49" r="4" fill="#fff"/><circle cx="69" cy="49" r="4" fill="#fff"/><circle cx="31" cy="71" r="4" fill="#fff"/><circle cx="69" cy="71" r="4" fill="#fff"/>'
+  };
   var root = document.getElementById("slot");
   if (!root) return;
   var reels = root.querySelectorAll(".reel"), btn = document.getElementById("slot-spin"), out = document.getElementById("slot-out"), n = 0, lost = 0, coins = 0, busy = false;
   function lang() { var l = document.documentElement.lang; return T[l] ? l : "fr"; }
   function rnd() { return crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296; }
   function pick(a) { return a[Math.floor(rnd() * a.length)]; }
+  function wpick() { var r = rnd() * 100, c = 0; for (var i = 0; i < KEYS.length; i++) { c += TOK[KEYS[i]].w; if (r < c) return KEYS[i]; } return "dot"; } // weights sum to 100; "dot" is the remainder
   function show(i, s) { reels[i].innerHTML = '<svg viewBox="0 0 100 120" aria-hidden="true">' + SYM[s] + "</svg>"; }
-  function all(a, f) { return a.every(f); }
-  function outcome() {
-    var r = rnd();
-    if (r < 0.001) return { k: "jack", s: ["coin", "coin", "coin"] };
-    if (r < 0.051) return { k: "trap", s: PH.slice() };
-    if (r < 0.541) return { k: "funny", s: [pick(ANI), pick(ANI), pick(ANI)] };
-    var s;
-    do { s = [pick(ALL), pick(ALL), pick(ALL)]; }
-    while ((s[0] === s[1] && s[1] === s[2]) || all(s, function (x) { return ANI.indexOf(x) >= 0; }) || all(s, function (x) { return PH.indexOf(x) >= 0; }));
-    return { k: "lose", s: s };
-  }
-  function line(cls, txt) { var p = document.createElement("p"); p.className = cls; p.textContent = txt; out.appendChild(p); return p; }
+  function line(cls, txt) { var p = document.createElement("p"); p.className = cls; p.textContent = txt; out.appendChild(p); }
   function stats() { var t = T[lang()]; document.getElementById("slot-stats").textContent = t.stats.replace("{n}", n).replace("{l}", lost).replace("{c}", coins); }
-  function quiz(t) {
-    var q = pick(t.q), opts = q.o.map(function (x, i) { return { x: x, trap: i === 0 }; });
-    opts.sort(function () { return rnd() - 0.5; });
-    line("slot-q", t.qh);
-    var box = document.createElement("div"); box.className = "slot-opts";
-    opts.forEach(function (o) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o.x;
-      b.addEventListener("click", function () {
-        Array.prototype.forEach.call(box.children, function (c) { c.disabled = true; });
-        b.classList.add(o.trap ? "slot-ok" : "slot-ko");
-        line("slot-why", (o.trap ? t.right : t.wrong) + q.w);
-      });
-      box.appendChild(b);
-    });
-    out.appendChild(box);
-  }
-  function finish(o) {
+  function finish(s) {
     var t = T[lang()]; out.textContent = ""; n++;
-    if (o.k === "jack") { coins += 10; line("slot-win", t.jack); line("slot-sub", t.jackn); }
-    else if (o.k === "trap") { quiz(t); }
-    else { lost++; line("slot-lose", o.k === "funny" ? pick(t.funny) : t.lose); line("slot-gam", G); line("slot-sub", t.gamsub); }
+    if (s[0] === s[1] && s[1] === s[2]) { coins += TOK[s[0]].p; line("slot-win", t.win.replace("{t}", TOK[s[0]].n).replace("{p}", TOK[s[0]].p)); line("slot-sub", t.winn); }
+    else {
+      lost++; line("slot-lose", t.lose);
+      var pair = s[0] === s[1] ? s[0] : s[1] === s[2] ? s[1] : s[0] === s[2] ? s[0] : null;
+      if (pair) line("slot-sub", t.near.replace("{t}", TOK[pair].n));
+      line("slot-gam", G); line("slot-sub", t.gamsub);
+    }
     stats(); busy = false; btn.disabled = false;
   }
   function spin() {
     if (busy) return; busy = true; btn.disabled = true; out.textContent = "";
     btn.classList.add("pulled"); setTimeout(function () { btn.classList.remove("pulled"); }, 450);
-    var o = outcome(), done = 0;
+    var s = [wpick(), wpick(), wpick()], done = 0;
     for (var i = 0; i < 3; i++) (function (i) {
-      var iv = setInterval(function () { show(i, pick(ALL)); }, 70);
-      setTimeout(function () { clearInterval(iv); show(i, o.s[i]); if (++done === 3) finish(o); }, 600 + i * 350);
+      var iv = setInterval(function () { show(i, pick(KEYS)); }, 70);
+      setTimeout(function () { clearInterval(iv); show(i, s[i]); if (++done === 3) finish(s); }, 600 + i * 350);
     })(i);
   }
   function ui() {
@@ -814,7 +787,7 @@
     btn.setAttribute("aria-label", t.spin); btn.title = t.spin; document.getElementById("slot-foot").textContent = t.foot; stats();
   }
   btn.addEventListener("click", spin);
-  ["donkey", "goat", "coin"].forEach(function (s, i) { show(i, s); });
+  ["volria", "btc", "eth"].forEach(function (s, i) { show(i, s); });
   ui();
   new MutationObserver(ui).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
