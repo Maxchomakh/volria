@@ -78,6 +78,28 @@ describe("VolriaToken", function () {
     });
   });
 
+  describe("Propriété", function () {
+    it("après l'abandon de la propriété, plus personne ne peut minter", async function () {
+      const { token, owner } = await loadFixture(deployFixture);
+      await token.renounceOwnership();
+      expect(await token.owner()).to.equal(ethers.ZeroAddress);
+      await expect(
+        token.mint(owner.address, 1n)
+      ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount");
+    });
+
+    it("après un transfert de propriété, seul le nouveau propriétaire peut minter", async function () {
+      const { token, owner, alice } = await loadFixture(deployFixture);
+      await token.transferOwnership(alice.address);
+      expect(await token.owner()).to.equal(alice.address);
+      await expect(
+        token.mint(owner.address, 1n)
+      ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount");
+      await token.connect(alice).mint(alice.address, 1n);
+      expect(await token.balanceOf(alice.address)).to.equal(1n);
+    });
+  });
+
   describe("Destruction (burn)", function () {
     it("permet de détruire ses propres jetons", async function () {
       const { token, owner } = await loadFixture(deployFixture);
