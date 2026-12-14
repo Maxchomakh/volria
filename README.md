@@ -73,7 +73,7 @@ Cette feuille de route est indicative. Aucun prix, listing ou rendement n'est ga
 - [ ] Obligations légales par pays
 - [ ] Bilan annuel
 
-Le contrat n'a pas été audité et le créateur détient la majorité du supply. Détails dans [docs/roadmap.md](docs/roadmap.md).
+Le contrat n'a pas été audité et le créateur détient la majorité du supply. Détails dans [docs/roadmap.html](docs/roadmap.html).
 
 ## Sécurité
 
