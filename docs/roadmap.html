@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feuille de route — VOLRIA</title>
+  <meta name="description" content="Ce qui est déjà en place pour le jeton VOLRIA sur Ethereum, et ce qui reste à venir.">
+  <link rel="canonical" href="https://volria.online/roadmap.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://volria.online/roadmap.html">
+  <meta property="og:title" content="Feuille de route — VOLRIA">
+  <meta property="og:description" content="Ce qui est déjà en place pour le jeton VOLRIA sur Ethereum, et ce qui reste à venir.">
+  <meta property="og:image" content="https://volria.online/img/volria-logo-256.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Feuille de route — VOLRIA">
+  <meta name="twitter:description" content="Ce qui est déjà en place pour le jeton VOLRIA sur Ethereum, et ce qui reste à venir.">
+  <meta name="twitter:image" content="https://volria.online/img/volria-logo-256.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/volria-logo-64.png" type="image/png">
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="img/volria-logo-64.png" alt="">VOLRIA</a>
+    <nav aria-label="Documents">
+      <a href="index.html">Accueil</a>
+      <a href="roadmap.html" aria-current="page">Feuille de route</a>
+      <a href="specification.html">Spécification</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="securite.html">Sécurité</a>
+      <a href="mentions-legales.html">Mentions</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="kicker">FEUILLE DE ROUTE</p>
+  <h1>Où en est VOLRIA</h1>
+  <p class="lead">VOLRIA est un jeton ERC-20 déjà déployé sur Ethereum. Cette page sépare ce qui est fait de ce qui reste à venir. Aucun prix ni rendement n'est promis. Ce n'est pas un conseil financier.</p>
+
+  <h2>Déjà fait</h2>
+
+  <article class="card">
+    <h3><span class="tag done">Fait</span> Contrat sur Ethereum</h3>
+    <p>Le contrat <span class="addr">0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da</span> a été déployé le 20 novembre 2026. Le code source est vérifié sur Etherscan (Solidity 0.8.24). L'offre totale est de 1&nbsp;000&nbsp;000&nbsp;000 VOLRIA, égale au plafond du contrat. Le code du dépôt est sous licence MIT.</p>
+    <p><a href="https://etherscan.io/address/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da#code" target="_blank" rel="noopener">Voir le code sur Etherscan</a> · <a href="https://etherscan.io/tx/0xcbdd24401648b5054b9c0b765b728cd73b58f4385da9a327054e7c8556d4c273" target="_blank" rel="noopener">Transaction de déploiement</a></p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag done">Fait</span> Pool Uniswap v2</h3>
+    <p>Une paire Uniswap v2 existe : <span class="addr">0x8EC9482589F4fa57645102dC6937824971F3D954</span>. Elle échange VOLRIA et du WETH. Le bouton d'achat du site ouvre l'échange ETH vers VOLRIA. Le 14 décembre 2026, les réserves lues sur le contrat étaient de 0,067&nbsp;ETH et 18&nbsp;566 VOLRIA. Ce chiffre change à chaque échange. Le pool est petit : le prix peut beaucoup bouger.</p>
+    <p><a href="https://etherscan.io/address/0x8EC9482589F4fa57645102dC6937824971F3D954" target="_blank" rel="noopener">Voir le pool sur Etherscan</a></p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag done">Fait</span> Propriété abandonnée</h3>
+    <p>Le 8 décembre 2026 à 21:05 UTC, <code>owner()</code> est passé à l'adresse nulle. La fonction <code>mint</code> n'est plus appelable : personne ne peut créer de nouveaux VOLRIA. Le contrat n'est pas un proxy, son code ne se remplace pas. Il n'a pas été audité.</p>
+    <p><a href="https://etherscan.io/tx/0x1d0d806fd134b72e43028dd7ca788c30a3b017bb4eec85876a79c6ee909bb217" target="_blank" rel="noopener">Transaction renounceOwnership</a></p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag done">Fait</span> Jetons de liquidité verrouillés</h3>
+    <p>Les jetons LP du pool sont dans PinkLock02 (<span class="addr">0x71B5759d73262FBb223956913ecF4ecC51057641</span>), verrou 1021503, décrit sur le contrat comme « VOLRIA liquidity lock ». Le verrou date du 9 décembre 2026. Le retrait n'est pas possible avant le 9 décembre 2027 à 05:00 UTC. Le portefeuille propriétaire du verrou est le portefeuille Liquidité publié sur le site. La date ne peut pas être avancée, ni le montant réduit, par la fonction <code>editLock</code>.</p>
+    <p>Ce verrou couvre la quasi-totalité des jetons LP (35,2681, le solde restant est une fraction de jeton). Il ne couvre pas les VOLRIA encore détenus par le portefeuille Liquidité : le site indique que cette part est ajoutée au pool par étapes, sans autre date dans le contrat.</p>
+    <p><a href="https://www.pinksale.finance/pinklock/ethereum/record/1021503" target="_blank" rel="noopener">Fiche PinkLock 1021503</a></p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag done">Fait</span> Allocation équipe verrouillée</h3>
+    <p>129&nbsp;988&nbsp;000 VOLRIA (à une fraction de jeton près) sont dans le même PinkLock02, verrou 1021505, décrit comme « VOLRIA Team vesting ». Le verrou date du 10 décembre 2026. Le portefeuille Équipe publié sur le site en est le propriétaire, et son solde VOLRIA est à zéro.</p>
+    <p>Rien n'est retirable avant le 10 mars 2027 à 18:37 UTC. À cette date, puis tous les 30 jours, 833 pour 10&nbsp;000 du montant (8,33&nbsp;%) deviennent retirables. Le contrat plafonne le total à 100&nbsp;% : le reliquat est retirable le 4 mars 2028 à 18:37 UTC. Le retrait n'est pas automatique. La date ne peut pas être avancée, ni le montant réduit, par <code>editLock</code>.</p>
+    <p><a href="https://www.pinksale.finance/pinklock/ethereum/record/1021505" target="_blank" rel="noopener">Fiche PinkLock 1021505</a></p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag done">Fait</span> Demande d'informations Etherscan envoyée</h3>
+    <p>Une demande de mise à jour des informations du jeton (logo, description) a été envoyée à Etherscan. Cette page ne dit pas qu'Etherscan l'a déjà acceptée : tant que la fiche publique n'affiche pas ces informations, vérifie le contrat à l'adresse ci-dessus.</p>
+  </article>
+
+  <h2>À venir</h2>
+  <p>Ces usages ne sont pas en place. Aucune date n'est fixée. Rien ici n'est un engagement de prix ou de rendement.</p>
+
+  <article class="card">
+    <h3><span class="tag soon">À venir</span> Boutique volria.net</h3>
+    <p>Des réductions sur la boutique volria.net, pour un paiement en VOLRIA ou pour les détenteurs de VOLRIA.</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag soon">À venir</span> Bot Telegram</h3>
+    <p>Un accès premium au bot de trading Telegram Volria (<a href="https://t.me/Volriatradingbot" target="_blank" rel="noopener">@Volriatradingbot</a>), pour les détenteurs de VOLRIA.</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="tag soon">À venir</span> Récompenses communauté</h3>
+    <p>Des récompenses en VOLRIA pour la communauté : quêtes Zealy et partages. Le site liste déjà <a href="https://zealy.io/cw/volria" target="_blank" rel="noopener">Zealy</a>. Les récompenses en jetons ne sont pas encore en place.</p>
+  </article>
+
+  <h2>Calendrier déjà publié sur l'accueil</h2>
+  <p>La page d'accueil indique aussi ces étapes, par trimestre. Ce calendrier n'est pas une promesse de résultat. Les verrouillages qui y étaient encore placés en 2027 sont traités plus haut : ils sont faits.</p>
+  <ul>
+    <li><strong>T1 2027 — Sécurité.</strong> Préparation d'un audit. Le contrat n'est pas audité.</li>
+    <li><strong>T2 2027 — Vérification.</strong> Revue indépendante du contrat, puis publication du rapport.</li>
+    <li><strong>T3 2027 — Information.</strong> Guide anti-arnaque et outils pour la communauté.</li>
+    <li><strong>T4 2027 — Bilan.</strong> Cadre légal par pays et bilan annuel.</li>
+  </ul>
+
+  <h2>Historique</h2>
+  <p>Avant le déploiement du 20 novembre 2026, le contrat a été préparé en local et sur Sepolia. Ce n'est plus l'état du projet : le jeton en circulation est celui d'Ethereum, à l'adresse indiquée ci-dessus.</p>
+
+  <p class="warn">N'achète que ce que tu acceptes de perdre. Vérifie toujours l'adresse du contrat. Aucun prix ni rendement n'est promis.</p>
+  <p class="links"><a href="specification.html">Spécification</a> · <a href="architecture.html">Architecture</a> · <a href="index.html">Accueil</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Contact : <a href="mailto:contact@volria.online">contact@volria.online</a></p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
+    <p>VOLRIA · licence MIT · rien sur ce site n'est un conseil financier</p>
+  </div>
+</footer>
+</body>
+</html>
