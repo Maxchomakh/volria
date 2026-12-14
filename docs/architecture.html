@@ -7,7 +7,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Architecture — VOLRIA</title>
   <meta name="description" content="Architecture actuelle de VOLRIA : contrat ERC-20 sur Ethereum, site, pool Uniswap v2 et verrous PinkLock.">
-  <link rel="icon" href="img/volria-logo-64.png">
+  <link rel="canonical" href="https://volria.online/architecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://volria.online/architecture.html">
+  <meta property="og:title" content="Architecture — VOLRIA">
+  <meta property="og:description" content="Architecture actuelle de VOLRIA : contrat ERC-20 sur Ethereum, site, pool Uniswap v2 et verrous PinkLock.">
+  <meta property="og:image" content="https://volria.online/img/volria-logo-256.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Architecture — VOLRIA">
+  <meta name="twitter:description" content="Architecture actuelle de VOLRIA : contrat ERC-20 sur Ethereum, site, pool Uniswap v2 et verrous PinkLock.">
+  <meta name="twitter:image" content="https://volria.online/img/volria-logo-256.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/volria-logo-64.png" type="image/png">
   <link rel="stylesheet" href="doc.css">
 </head>
 <body>
@@ -19,6 +31,8 @@
       <a href="roadmap.html">Feuille de route</a>
       <a href="specification.html">Spécification</a>
       <a href="architecture.html" aria-current="page">Architecture</a>
+      <a href="securite.html">Sécurité</a>
+      <a href="mentions-legales.html">Mentions</a>
     </nav>
   </div>
 </header>
@@ -43,13 +57,13 @@
 
   <h2>Échange</h2>
   <p>Le pool est la paire Uniswap v2 <a class="addr" href="https://etherscan.io/address/0x8EC9482589F4fa57645102dC6937824971F3D954" target="_blank" rel="noopener">0x8EC9482589F4fa57645102dC6937824971F3D954</a>. Sa factory est celle d'Uniswap v2 (<span class="addr">0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f</span>). Les deux jetons de la paire sont WETH et VOLRIA. L'accueil envoie vers l'interface Uniswap pour échanger de l'ETH contre VOLRIA : le routeur se charge du WETH.</p>
-  <p>Le 14 décembre 2026, les réserves étaient de 0,067&nbsp;ETH et 18&nbsp;566 VOLRIA. La quasi-totalité des jetons LP de cette paire est dans PinkLock jusqu'au 9 décembre 2027. Les VOLRIA encore sur le portefeuille Liquidité ne sont pas dans ce verrou.</p>
+  <p>Le 14 décembre 2026, les réserves étaient de 0,067&nbsp;ETH et 18&nbsp;566 VOLRIA. 35,2681 jetons LP, soit la quasi-totalité de l'offre de cette paire, sont dans PinkLock (verrou 1021503) jusqu'au 9 décembre 2027. Les VOLRIA encore sur le portefeuille Liquidité ne sont pas dans ce verrou.</p>
 
   <h2>Verrous</h2>
   <p>PinkLock02 (<a class="addr" href="https://etherscan.io/address/0x71B5759d73262FBb223956913ecF4ecC51057641" target="_blank" rel="noopener">0x71B5759d73262FBb223956913ecF4ecC51057641</a>) détient deux verrous :</p>
   <ul>
-    <li>1021505, les VOLRIA de l'équipe, avec un déblocage à partir du 10 mars 2027.</li>
-    <li>1021503, les jetons LP, bloqués jusqu'au 9 décembre 2027.</li>
+    <li>1021505 : 129&nbsp;988&nbsp;000 VOLRIA de l'équipe, déblocage à partir du 10 mars 2027, puis 8,33&nbsp;% tous les 30 jours. <a href="https://www.pinksale.finance/pinklock/ethereum/record/1021505" target="_blank" rel="noopener">Fiche du verrou</a>.</li>
+    <li>1021503 : 35,2681 jetons LP du pool <span class="addr">0x8EC9482589F4fa57645102dC6937824971F3D954</span>, bloqués jusqu'au 9 décembre 2027. <a href="https://www.pinksale.finance/pinklock/ethereum/record/1021503" target="_blank" rel="noopener">Fiche du verrou</a>.</li>
   </ul>
   <p>Le fonctionnement (dates, parts, propriétaire) est dans la <a href="specification.html">spécification</a>. Le portefeuille Partenaire et les autres portefeuilles publiés sur l'accueil ne sont pas dans ces verrous.</p>
 
@@ -79,6 +93,7 @@
 <footer>
   <div class="wrap">
     <p>Contact : <a href="mailto:contact@volria.online">contact@volria.online</a></p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
     <p>VOLRIA · licence MIT · rien sur ce site n'est un conseil financier</p>
   </div>
 </footer>

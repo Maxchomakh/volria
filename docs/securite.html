@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sécurité — VOLRIA</title>
+  <meta name="description" content="Sécurité de VOLRIA : propriété abandonnée le 8 décembre 2026, code vérifié sur Etherscan, contrat pas encore audité.">
+  <link rel="canonical" href="https://volria.online/securite.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://volria.online/securite.html">
+  <meta property="og:title" content="Sécurité — VOLRIA">
+  <meta property="og:description" content="Propriété du contrat abandonnée le 8 décembre 2026. Code vérifié sur Etherscan. Pas encore audité.">
+  <meta property="og:image" content="https://volria.online/img/volria-logo-256.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sécurité — VOLRIA">
+  <meta name="twitter:description" content="Propriété du contrat abandonnée le 8 décembre 2026. Code vérifié sur Etherscan. Pas encore audité.">
+  <meta name="twitter:image" content="https://volria.online/img/volria-logo-256.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/volria-logo-64.png" type="image/png">
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="img/volria-logo-64.png" alt="">VOLRIA</a>
+    <nav aria-label="Documents">
+      <a href="index.html">Accueil</a>
+      <a href="roadmap.html">Feuille de route</a>
+      <a href="specification.html">Spécification</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="securite.html" aria-current="page">Sécurité</a>
+      <a href="mentions-legales.html">Mentions</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="kicker">SÉCURITÉ</p>
+  <h1>Vérifier VOLRIA</h1>
+  <p class="lead">Cette page explique ce que le contrat permet, et ce qu'il ne permet plus. Le code source est vérifié sur Etherscan. Le contrat n'est pas encore audité. Un audit externe est prévu.</p>
+
+  <h2>Contrat</h2>
+  <ul>
+    <li>Nom du contrat : <code>VolriaToken</code>, sur Ethereum.</li>
+    <li>Adresse : <a class="addr" href="https://etherscan.io/address/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da#code" target="_blank" rel="noopener">0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da</a></li>
+    <li>OpenZeppelin Contracts 5 (<code>ERC20</code>, <code>ERC20Capped</code>, <code>ERC20Burnable</code>, <code>Ownable</code>).</li>
+    <li>Solidity 0.8.24 : les dépassements de calcul sont bloqués par le langage.</li>
+  </ul>
+  <p>La version 5 d'OpenZeppelin regroupe les transferts dans une fonction interne (<code>_update</code>). Elle n'a plus <code>increaseAllowance</code> ni <code>decreaseAllowance</code>. Un guide écrit pour les versions 3 ou 4 ne s'applique donc pas tel quel.</p>
+
+  <h2>Propriété abandonnée</h2>
+  <p>La fonction <code>mint</code> ne pouvait être appelée que par le propriétaire, et seulement jusqu'au plafond d'un milliard, qui est dans le code et ne peut pas être augmenté. Le 8 décembre 2026 à 21:05 UTC, la propriété a été abandonnée. <code>owner()</code> vaut <span class="addr">0x0000000000000000000000000000000000000000</span>. Plus personne ne peut créer de VOLRIA, ni transférer la propriété.</p>
+  <p>Le contrat ne peut pas bloquer les transferts, geler un portefeuille, ni retirer les jetons d'un autre portefeuille. Il n'est pas un proxy : le code déployé ne se remplace pas.</p>
+  <p><a href="https://etherscan.io/tx/0x1d0d806fd134b72e43028dd7ca788c30a3b017bb4eec85876a79c6ee909bb217" target="_blank" rel="noopener">Transaction d'abandon de la propriété</a></p>
+
+  <h2>Verrous</h2>
+  <ul>
+    <li><strong>Équipe.</strong> 129&nbsp;988&nbsp;000 VOLRIA sont verrouillés sur PinkLock02 (<span class="addr">0x71B5759d73262FBb223956913ecF4ecC51057641</span>), verrou 1021505. Le déblocage commence le 10 mars 2027, puis 8,33&nbsp;% tous les 30 jours. <a href="https://www.pinksale.finance/pinklock/ethereum/record/1021505" target="_blank" rel="noopener">Voir le verrou</a>.</li>
+    <li><strong>Liquidité du pool.</strong> 35,2681 jetons LP Uniswap v2 de la paire <span class="addr">0x8EC9482589F4fa57645102dC6937824971F3D954</span> sont verrouillés sur le même contrat, verrou 1021503, jusqu'au 9 décembre 2027. <a href="https://www.pinksale.finance/pinklock/ethereum/record/1021503" target="_blank" rel="noopener">Voir le verrou</a>.</li>
+  </ul>
+  <p>Le détail est dans la <a href="specification.html">spécification</a>. Le portefeuille Partenaire n'est pas dans ces verrous.</p>
+
+  <h2>Autorisations</h2>
+  <p><code>approve</code> autorise une autre adresse, par exemple une application, à dépenser une partie de tes jetons.</p>
+  <p>Si tu modifies une autorisation déjà en place, l'adresse autorisée peut, dans certains cas, dépenser l'ancienne somme et la nouvelle, selon l'ordre des transactions. Pour l'éviter :</p>
+  <ol>
+    <li>Remets d'abord l'autorisation à zéro.</li>
+    <li>Fixe ensuite le nouveau montant.</li>
+    <li>N'autorise que le montant nécessaire.</li>
+  </ol>
+  <p>Tu peux consulter et révoquer tes autorisations avec l'outil Token Approvals d'Etherscan.</p>
+
+  <h2>Brûlage</h2>
+  <ul>
+    <li><code>burn</code> détruit tes propres jetons et réduit l'offre.</li>
+    <li><code>burnFrom</code> détruit des jetons d'une autre adresse, seulement dans la limite de l'autorisation qu'elle t'a donnée.</li>
+    <li>Envoyer des jetons à une adresse « dead » ne réduit pas l'offre : ils restent comptés.</li>
+  </ul>
+
+  <h2>Lire l'activité sur Etherscan</h2>
+  <p>Chaque opération émet un événement public, dans les onglets Events ou Token Transfers :</p>
+  <div class="table-box">
+    <table>
+      <thead><tr><th>Événement</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>Transfer</code> depuis l'adresse nulle</td><td>Création de jetons. Plus possible depuis l'abandon de la propriété.</td></tr>
+        <tr><td><code>Transfer</code> vers l'adresse nulle</td><td>Brûlage.</td></tr>
+        <tr><td><code>Transfer</code> entre deux adresses</td><td>Transfert ordinaire.</td></tr>
+        <tr><td><code>Approval</code></td><td>Nouvelle autorisation de dépense.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pour toi</h2>
+  <ul>
+    <li>L'équipe ne demande jamais ta phrase de récupération ni ta clé privée.</li>
+    <li>Vérifie toujours l'adresse du contrat avant une opération.</li>
+    <li>Les comptes officiels sont sur l'accueil. Contact : <a href="mailto:contact@volria.online">contact@volria.online</a>.</li>
+  </ul>
+  <p class="warn">Le contrat n'est pas encore audité. Un audit externe est prévu. Aucun prix ni rendement n'est promis. Ce n'est pas un conseil financier.</p>
+  <p class="links"><a href="mentions-legales.html">Mentions légales</a> · <a href="index.html">Accueil</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Contact : <a href="mailto:contact@volria.online">contact@volria.online</a></p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
+    <p>VOLRIA · licence MIT · rien sur ce site n'est un conseil financier</p>
+  </div>
+</footer>
+</body>
+</html>

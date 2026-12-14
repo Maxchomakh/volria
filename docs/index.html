@@ -2,12 +2,24 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PyyyvEEJ+gFE2euSooqLzV4rzLcZTjCHdNw/iS4F+5k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n2B3KygeDeeAT1Cwh5FFl4wBn/GVlw+qaGFcLIfWCJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VOLRIA</title>
   <meta name="description" content="VOLRIA : jeton ERC-20 sur Ethereum, code source public. ERC-20 token on Ethereum with public source code.">
-  <link rel="icon" href="img/volria-logo-64.png">
+  <link rel="canonical" href="https://volria.online/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://volria.online/">
+  <meta property="og:title" content="VOLRIA">
+  <meta property="og:description" content="VOLRIA : jeton ERC-20 sur Ethereum, code source public. ERC-20 token on Ethereum with public source code.">
+  <meta property="og:image" content="https://volria.online/img/volria-logo-256.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VOLRIA">
+  <meta name="twitter:description" content="VOLRIA : jeton ERC-20 sur Ethereum, code source public. ERC-20 token on Ethereum with public source code.">
+  <meta name="twitter:image" content="https://volria.online/img/volria-logo-256.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/volria-logo-64.png" type="image/png">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #070A18; color: #E6E9F2; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
@@ -79,6 +91,7 @@
       <a href="#tokenomics">Tokenomics</a>
       <a href="#route" data-i18n="n_road">Feuille de route</a>
       <a href="#securite" data-i18n="n_sec">Sécurité</a>
+      <a href="mentions-legales.html" data-i18n="n_legal">Mentions</a>
     </nav>
     <div class="lang"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <button class="btn" type="button" id="connect" data-i18n="connect">Connecter un wallet</button>
@@ -131,22 +144,23 @@
 
   <section class="wrap" id="tokenomics">
     <h2>Tokenomics</h2>
-    <p class="sub" data-i18n="tok_p">Les 1 000 000 000 VOLRIA sont tous créés. Clique sur un wallet pour voir son solde sur Etherscan.</p>
+    <p class="sub" data-i18n="tok_p">Les 1 000 000 000 VOLRIA sont tous créés. Clique sur un portefeuille pour voir son solde. Équipe ouvre le verrou PinkLock.</p>
     <div class="tok">
       <div class="donut" role="img" aria-label="Répartition des 1 000 000 000 VOLRIA" data-i18n-aria="donut"><div><strong style="font-size: 30px">1 Md</strong><span class="muted">VOLRIA</span></div></div>
       <div class="table-box">
         <table>
           <thead><tr><th>Wallet</th><th data-i18n="t_part">Part</th><th>VOLRIA</th><th data-i18n="t_unlock">Déblocage</th></tr></thead>
           <tbody>
-            <tr><td><span class="dot" style="background: #5B8CFF"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x989f14004d535b27Ad7C50e43812d46C498A433E" target="_blank" rel="noopener" data-i18n="w_liq">Liquidité</a></td><td>30 %</td><td>300 000 000</td><td data-i18n="u_liq">Ajouté au pool par étapes</td></tr>
+            <tr><td><span class="dot" style="background: #5B8CFF"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x989f14004d535b27Ad7C50e43812d46C498A433E" target="_blank" rel="noopener" data-i18n="w_liq">Liquidité</a></td><td>30 %</td><td>300 000 000</td><td data-i18n="u_liq">Jetons LP verrouillés jusqu'au 9 décembre 2027. Le reste est ajouté au pool par étapes</td></tr>
             <tr><td><span class="dot" style="background: #F5B83D"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x658A87402Be26D144DBCb18011d69B4FFc7B4803" target="_blank" rel="noopener" data-i18n="w_pre">Prévente</a></td><td>20 %</td><td>200 000 000</td><td data-i18n="u_pre">25 % à la livraison, puis 25 % par mois</td></tr>
             <tr><td><span class="dot" style="background: #B794F6"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x0678ef4d3B820DC97BF988A31A98DCA0765eE10f" target="_blank" rel="noopener">Application</a></td><td>20 %</td><td>200 000 000</td><td data-i18n="u_app">10 %, puis 7,5 % par mois au plus</td></tr>
             <tr><td><span class="dot" style="background: #3FD39A"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0xF13dCC9c78f501046bdc58eeB90eC323aadde09a" target="_blank" rel="noopener" data-i18n="w_com">Communauté</a></td><td>15 %</td><td>150 000 000</td><td data-i18n="u_app">10 %, puis 7,5 % par mois au plus</td></tr>
-            <tr><td><span class="dot" style="background: #F27BB0"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x1B0110eD5Ff0Dc2bb485c60a325C9b46f9fF456A" target="_blank" rel="noopener" data-i18n="w_team">Équipe</a></td><td>13 %</td><td>129 988 000</td><td data-i18n="u_team">0 % pendant 3 mois, puis 1/12 par mois</td></tr>
-            <tr><td><span class="dot" style="background: #8A93AD"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0xd5b7df25524c9986377fe5035a2a987a33eee57d" target="_blank" rel="noopener" data-i18n="w_part">Partenaire</a></td><td>2 %</td><td>20 000 000</td><td data-i18n="u_team">0 % pendant 3 mois, puis 1/12 par mois</td></tr>
+            <tr><td><span class="dot" style="background: #F27BB0"></span><a href="https://www.pinksale.finance/pinklock/ethereum/record/1021505" target="_blank" rel="noopener" data-i18n="w_team">Équipe</a></td><td>13 %</td><td>129 988 000</td><td data-i18n="u_team">Verrouillé sur PinkLock : 8,33 % le 10 mars 2027, puis tous les 30 jours</td></tr>
+            <tr><td><span class="dot" style="background: #8A93AD"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0xd5b7df25524c9986377fe5035a2a987a33eee57d" target="_blank" rel="noopener" data-i18n="w_part">Partenaire</a></td><td>2 %</td><td>20 000 000</td><td data-i18n="u_part">0 % pendant 3 mois, puis 1/12 par mois</td></tr>
           </tbody>
         </table>
-        <p class="muted" style="margin: 14px 0 0" data-i18n="tok_warn">Le calendrier est un engagement public, pas encore verrouillé par un contrat. Le lien du verrouillage Équipe et Partenaire sera publié ici.</p>
+        <p class="muted" style="margin: 14px 0 0" data-i18n="tok_warn">L'allocation Équipe est verrouillée sur PinkLock. Les autres calendriers sont un engagement publié, pas une règle du contrat.</p>
+        <p class="muted" style="margin: 8px 0 0"><a href="https://www.pinksale.finance/pinklock/ethereum/record/1021503" target="_blank" rel="noopener">Verrou des jetons LP (35,2681) jusqu'au 9 décembre 2027</a> · pool <a href="https://etherscan.io/address/0x8EC9482589F4fa57645102dC6937824971F3D954" target="_blank" rel="noopener">0x8EC9482589F4fa57645102dC6937824971F3D954</a></p>
       </div>
     </div>
   </section>
@@ -167,7 +181,7 @@
     <h2 style="margin-bottom: 28px" data-i18n="n_road">Feuille de route</h2>
     <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
       <div class="card road now"><p class="muted" style="margin: 0; color: #F5B83D; font-weight: 600" data-i18n="r1d">T4 2026 · EN COURS</p><p style="font-weight: 600" data-i18n="r1h">Présence et transparence</p><p class="muted" data-i18n="r1p">Contrat, site, répartition publique, pool Uniswap</p></div>
-      <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r2d">T1 2027</p><p style="font-weight: 600" data-i18n="r2h">Sécurité</p><p class="muted" data-i18n="r2p">Verrouillages, préparation de l'audit</p></div>
+      <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r2d">T1 2027</p><p style="font-weight: 600" data-i18n="r2h">Sécurité</p><p class="muted" data-i18n="r2p">Préparation de l'audit</p></div>
       <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r3d">T2 2027</p><p style="font-weight: 600" data-i18n="r3h">Vérification</p><p class="muted" data-i18n="r3p">Revue indépendante du contrat, rapport publié</p></div>
       <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r4d">T3 2027</p><p style="font-weight: 600" data-i18n="r4h">Information</p><p class="muted" data-i18n="r4p">Guide anti-arnaque, outils pour la communauté</p></div>
       <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r5d">T4 2027</p><p style="font-weight: 600" data-i18n="r5h">Bilan</p><p class="muted" data-i18n="r5p">Cadre légal par pays, bilan annuel</p></div>
@@ -186,14 +200,14 @@
         <a href="https://www.facebook.com/profile.php?id=61596749170827" target="_blank" rel="noopener">Facebook · Volria</a>
         <a href="https://github.com/Maxchomakh/volria" target="_blank" rel="noopener">GitHub · code source</a>
       </div>
-      <p class="muted" style="flex: 1 1 100%; margin: 0"><span data-i18n="docs">Documents (en français) :</span> <a href="roadmap.html">roadmap</a> · <a href="specification.html">spécification</a> · <a href="architecture.html">architecture</a> · <a href="securite.md">sécurité</a></p>
+      <p class="muted" style="flex: 1 1 100%; margin: 0"><span data-i18n="docs">Documents (en français) :</span> <a href="roadmap.html">roadmap</a> · <a href="specification.html">spécification</a> · <a href="architecture.html">architecture</a> · <a href="securite.html">sécurité</a> · <a href="mentions-legales.html">mentions légales</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p style="margin: 0">Contact : <a href="mailto:contact@volria.online">contact@volria.online</a></p>
+    <p style="margin: 0">Contact : <a href="mailto:contact@volria.online">contact@volria.online</a> · <a href="mentions-legales.html" data-i18n="legal">Mentions légales</a></p>
     <p style="margin: 0" data-i18n="foot">VOLRIA · licence MIT · rien sur ce site n'est un conseil financier</p>
   </div>
 </footer>
@@ -213,7 +227,7 @@
 (function () {
   var TOKEN = "0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da";
   var EN = {
-    n_token: "The token", n_buy: "Buy", n_road: "Roadmap", n_sec: "Security", connect: "Connect a wallet",
+    n_token: "The token", n_buy: "Buy", n_road: "Roadmap", n_sec: "Security", n_legal: "Legal", legal: "Legal notice", connect: "Connect a wallet",
     buy_btn: "Buy on Uniswap", kicker: "ERC-20 TOKEN · ETHEREUM", h1: "A transparent token, verifiable by anyone.",
     lead: "Volria raises awareness of crypto scams. Every wallet, every rule and every movement is public on Etherscan.",
     verify: "Verify on Etherscan", addr_l: "Official contract address", copy: "Copy address", add: "Add to my wallet",
@@ -223,15 +237,16 @@
     b2p: "Only through this site's button, and check the contract address.", b3h: "Swap a small amount",
     b3p: "The pool is small: the price can move a lot with each swap.", pool: "View the Uniswap pool on Etherscan",
     buy_warn: "Only buy what you can afford to lose. No price and no return is promised. This is not financial advice.",
-    tok_p: "All 1,000,000,000 VOLRIA have been created. Click a wallet to see its balance on Etherscan.",
+    tok_p: "All 1,000,000,000 VOLRIA have been created. Click a wallet to see its balance. Team opens the PinkLock lock.",
     donut: "Distribution of the 1,000,000,000 VOLRIA", t_part: "Share", t_unlock: "Unlock", w_liq: "Liquidity", w_pre: "Presale",
-    w_com: "Community", w_team: "Team", w_part: "Partner", u_liq: "Added to the pool in steps",
-    u_pre: "25% at delivery, then 25% per month", u_app: "10%, then at most 7.5% per month", u_team: "0% for 3 months, then 1/12 per month",
-    tok_warn: "The schedule is a public commitment, not yet locked by a contract. The link to the Team and Partner lock will be published here.",
+    w_com: "Community", w_team: "Team", w_part: "Partner", u_liq: "LP tokens locked until 9 December 2027. The rest is added to the pool in steps",
+    u_pre: "25% at delivery, then 25% per month", u_app: "10%, then at most 7.5% per month", u_team: "Locked on PinkLock: 8.33% on 10 March 2027, then every 30 days",
+    u_part: "0% for 3 months, then 1/12 per month",
+    tok_warn: "The team allocation is locked on PinkLock. The other schedules are a published commitment, not a rule of the contract.",
     tr_h: "Transparency", tr1: "Contract ownership renounced: nobody can create more VOLRIA.", tr2: "The contract has not been audited by an independent firm.",
     tr3: "The Uniswap pool is small: the price can vary a lot.", tr4: "No price, listing or return is promised.",
     r1d: "Q4 2026 · IN PROGRESS", r1h: "Presence and transparency", r1p: "Contract, website, public distribution, Uniswap pool",
-    r2d: "Q1 2027", r2h: "Security", r2p: "Locks, audit preparation", r3d: "Q2 2027", r3h: "Verification", r3p: "Independent contract review, published report",
+    r2d: "Q1 2027", r2h: "Security", r2p: "Audit preparation", r3d: "Q2 2027", r3h: "Verification", r3p: "Independent contract review, published report",
     r4d: "Q3 2027", r4h: "Information", r4p: "Anti-scam guide, tools for the community", r5d: "Q4 2027", r5h: "Review", r5p: "Legal framework by country, annual review",
     off_h: "Official accounts", off_p: "Volria exists only on these accounts. We will never contact you privately to sell tokens or ask for your secret phrase.",
     docs: "Documents (in French):", foot: "VOLRIA · MIT licence · nothing on this site is financial advice", close: "Close",

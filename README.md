@@ -77,7 +77,7 @@ Le contrat n'a pas été audité et le créateur détient la majorité du supply
 
 ## Sécurité
 
-Fonctionnement du contrat, pouvoirs du propriétaire, précautions sur les autorisations et vérification sur Etherscan : voir [docs/securite.md](docs/securite.md).
+Fonctionnement du contrat, pouvoirs du propriétaire, précautions sur les autorisations et vérification sur Etherscan : voir [docs/securite.html](docs/securite.html).
 
 Le contrat est analysé automatiquement par les tests et par Slither à chaque modification. Pour signaler une faille : voir [SECURITY.md](SECURITY.md).
 
