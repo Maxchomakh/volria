@@ -308,6 +308,12 @@ section { padding: 72px 0; }
   background: var(--slate);
   text-decoration: none;
   color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.channels a {
+  font-size: 15px;
+  line-height: 1.45;
 }
 .channels a:hover, .store a.store-link:hover { border-color: var(--gold); color: #fff; }
 .channels small, .store small { color: var(--soft); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
