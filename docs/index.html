@@ -1,352 +1,224 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n2B3KygeDeeAT1Cwh5FFl4wBn/GVlw+qaGFcLIfWCJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VOLRIA</title>
-  <meta name="description" content="VOLRIA : jeton ERC-20 sur Ethereum, code source public. ERC-20 token on Ethereum with public source code.">
+  <title>Volria Online — International Business Introducer</title>
+  <meta name="description" content="Volria Online connects sellers, dealers, and brokers with qualified international buyers for high-value assets. Commission is paid only when a sale is completed.">
   <link rel="canonical" href="https://volria.online/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://volria.online/">
-  <meta property="og:title" content="VOLRIA">
-  <meta property="og:description" content="VOLRIA : jeton ERC-20 sur Ethereum, code source public. ERC-20 token on Ethereum with public source code.">
-  <meta property="og:image" content="https://volria.online/img/volria-logo-256.png">
-  <meta property="og:locale" content="fr_FR">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="VOLRIA">
-  <meta name="twitter:description" content="VOLRIA : jeton ERC-20 sur Ethereum, code source public. ERC-20 token on Ethereum with public source code.">
-  <meta name="twitter:image" content="https://volria.online/img/volria-logo-256.png">
+  <meta property="og:title" content="Volria Online — International Business Introducer">
+  <meta property="og:description" content="Connecting sellers, dealers, and brokers with qualified international buyers. Commission paid only upon a completed sale — zero upfront fees, with prior written agreement.">
+  <meta property="og:image" content="https://volria.online/assets/categories/real-estate.jpg">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Volria Online — International Business Introducer">
+  <meta name="twitter:description" content="Connecting sellers, dealers, and brokers with qualified international buyers. Commission paid only upon a completed sale.">
+  <meta name="twitter:image" content="https://volria.online/assets/categories/real-estate.jpg">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="img/volria-logo-64.png" type="image/png">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #070A18; color: #E6E9F2; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
-    a { color: #7DB4FF; } a:hover { color: #B9D6FF; }
-    h1, h2, h3 { color: #FFFFFF; line-height: 1.15; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-    header { position: sticky; top: 0; z-index: 5; background: #070A18; border-bottom: 1px solid #1B2242; }
-    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 14px 24px; max-width: 1160px; margin: 0 auto; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFF; font-weight: 700; font-size: 20px; letter-spacing: 1px; }
-    .brand img { width: 36px; height: 36px; border-radius: 50%; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px 18px; flex: 1 1 320px; font-size: 14px; }
-    nav a { color: #AEB6CC; text-decoration: none; }
-    .btn { display: inline-flex; align-items: center; min-height: 44px; border-radius: 10px; padding: 10px 16px; font: 600 14px/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; border: 1px solid #2A3566; background: #121836; color: #E6E9F2; }
-    .btn-gold { background: #F5B83D; color: #1A1203; border-color: #F5B83D; }
-    .btn-gold:hover { color: #1A1203; background: #FFC95C; }
-    .lang { display: flex; gap: 4px; }
-    .lang button { min-height: 44px; min-width: 44px; border-radius: 8px; border: 1px solid #1B2242; background: #0E1430; color: #AEB6CC; font: 600 13px inherit; font-family: inherit; cursor: pointer; }
-    .lang button[aria-pressed="true"] { background: #7DB4FF; color: #070A18; }
-    section.wrap { padding-bottom: 72px; }
-    .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 80px; padding-bottom: 56px; }
-    .hero h1 { margin: 0; font-size: clamp(36px, 6vw, 60px); }
-    .kicker { margin: 0 0 16px; color: #7DB4FF; font-weight: 600; font-size: 14px; letter-spacing: 2px; }
-    .lead { margin: 24px 0 0; font-size: 19px; color: #AEB6CC; max-width: 560px; }
-    .card { background: #0E1430; border: 1px solid #1B2242; border-radius: 16px; padding: 24px; }
-    .addr { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; color: #7DB4FF; word-break: break-all; }
-    .muted { color: #8A93AD; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .stat p { margin: 0; }
-    .stat .v { margin-top: 6px; font-size: 24px; font-weight: 700; }
-    .ok { color: #5EE0A0; }
-    h2 { margin: 0 0 8px; font-size: 34px; }
-    .sub { margin: 0 0 28px; color: #AEB6CC; font-size: 17px; }
-    .step-n { margin: 0; font-size: 28px; font-weight: 700; color: #F5B83D; }
-    .warn { margin: 20px 0 0; background: #1E1708; border: 1px solid #6B4A0E; color: #F5CF7A; border-radius: 12px; padding: 16px 18px; }
-    .tok { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-    .donut { flex: 0 0 260px; width: 260px; height: 260px; border-radius: 50%; background: conic-gradient(#5B8CFF 0 30%, #F5B83D 30% 50%, #B794F6 50% 70%, #3FD39A 70% 85%, #F27BB0 85% 98%, #8A93AD 98% 100%); display: flex; align-items: center; justify-content: center; }
-    .donut div { width: 160px; height: 160px; border-radius: 50%; background: #070A18; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .table-box { flex: 1 1 560px; min-width: 0; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    th { text-align: left; color: #8A93AD; font-size: 13px; font-weight: 500; padding: 10px 8px; }
-    td { padding: 12px 8px; border-top: 1px solid #1B2242; }
-    td:last-child { color: #AEB6CC; }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
-    .road { border-top: 3px solid #2A3566; border-radius: 0 0 12px 12px; padding: 18px; }
-    .road.now { border-top-color: #F5B83D; }
-    .road p { margin: 6px 0 0; }
-    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-    .links a { background: #121836; border: 1px solid #1B2242; border-radius: 10px; padding: 14px; text-decoration: none; color: #E6E9F2; }
-    footer { border-top: 1px solid #1B2242; }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; color: #8A93AD; font-size: 14px; }
-    .msg { min-height: 1.4em; margin: 12px 0 0; font-size: 14px; color: #8A93AD; }
-    .msg.ok { color: #5EE0A0; } .msg.err { color: #F5CF7A; }
-    dialog { width: min(440px, calc(100% - 32px)); background: #0E1430; color: #E6E9F2; border: 1px solid #2A3566; border-radius: 18px; padding: 24px; }
-    dialog::backdrop { background: rgba(3, 5, 14, 0.8); }
-    .w-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-    .w-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 14px; border-radius: 12px; border: 1px solid #1B2242; background: #121836; color: #E6E9F2; font: 500 15px inherit; font-family: inherit; text-align: left; cursor: pointer; }
-    .w-item img { width: 32px; height: 32px; border-radius: 8px; }
-    @media (max-width: 700px) { header { position: static; } }
-    .x { min-width: 44px; min-height: 44px; border-radius: 8px; border: 1px solid #2A3566; background: #121836; color: #E6E9F2; font-size: 20px; cursor: pointer; }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a class="brand" href="#top"><img src="img/volria-logo-64.png" alt="">VOLRIA</a>
-    <nav aria-label="Menu">
-      <a href="#jeton" data-i18n="n_token">Le jeton</a>
-      <a href="#acheter" data-i18n="n_buy">Acheter</a>
-      <a href="#tokenomics">Tokenomics</a>
-      <a href="#route" data-i18n="n_road">Feuille de route</a>
-      <a href="#securite" data-i18n="n_sec">Sécurité</a>
-      <a href="mentions-legales.html" data-i18n="n_legal">Mentions</a>
-    </nav>
-    <div class="lang"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-    <button class="btn" type="button" id="connect" data-i18n="connect">Connecter un wallet</button>
-    <a class="btn btn-gold" href="https://app.uniswap.org/swap?chain=mainnet&amp;inputCurrency=ETH&amp;outputCurrency=0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da" target="_blank" rel="noopener" data-i18n="buy_btn">Acheter sur Uniswap</a>
-  </div>
-</header>
-
-<main id="top">
-  <div class="wrap hero">
-    <div style="flex: 1 1 520px; min-width: 0">
-      <p class="kicker" data-i18n="kicker">JETON ERC-20 · ETHEREUM</p>
-      <h1 data-i18n="h1">Un jeton transparent, vérifiable par tous.</h1>
-      <p class="lead" data-i18n="lead">Volria sensibilise aux arnaques crypto. Chaque wallet, chaque règle et chaque mouvement est public sur Etherscan.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
-        <a class="btn btn-gold" href="https://app.uniswap.org/swap?chain=mainnet&amp;inputCurrency=ETH&amp;outputCurrency=0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da" target="_blank" rel="noopener" data-i18n="buy_btn">Acheter sur Uniswap</a>
-        <a class="btn" href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da" target="_blank" rel="noopener" data-i18n="verify">Vérifier sur Etherscan</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true">V</span>
+        <span class="brand-text">
+          <strong>VOLRIA ONLINE</strong>
+          <span data-i18n="brand_sub">Business introducer</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#categories" data-i18n="nav_cats">Categories</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#presentation" data-i18n="nav_video">Presentation</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" data-i18n-aria="lang_label" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
       </div>
     </div>
-    <div class="card" style="flex: 1 1 380px; min-width: 0">
-      <p class="muted" style="margin: 0 0 8px" data-i18n="addr_l">Adresse officielle du contrat</p>
-      <p class="addr">0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
-        <button class="btn" type="button" id="copy-address" data-i18n="copy">Copier l'adresse</button>
-        <button class="btn" type="button" id="add-metamask" data-i18n="add">Ajouter à mon wallet</button>
-      </div>
-      <p class="msg" id="wallet-msg" role="status"></p>
-      <p class="muted" style="margin: 4px 0 0" data-i18n="addr_w">Vérifie toujours cette adresse avant d'acheter un jeton nommé Volria.</p>
-    </div>
-  </div>
+  </header>
 
-  <section class="wrap" id="jeton">
-    <div class="grid">
-      <div class="card stat"><p class="muted" data-i18n="s1">Offre totale, fixe</p><p class="v">1 000 000 000</p></div>
-      <div class="card stat"><p class="muted" data-i18n="s2">Taxe achat / vente</p><p class="v ok">0 % / 0 %</p></div>
-      <div class="card stat"><p class="muted" data-i18n="s3">Code source</p><p class="v ok" data-i18n="s3v">Vérifié, public</p></div>
-    </div>
-  </section>
-
-  <section class="wrap" id="acheter">
-    <h2 data-i18n="buy_h">Acheter VOLRIA</h2>
-    <p class="sub" data-i18n="buy_p">VOLRIA s'échange sur Uniswap v2 contre de l'ETH. Pas d'achat par carte.</p>
-    <div class="grid">
-      <div class="card"><p class="step-n">1</p><h3 style="margin: 8px 0 6px; font-size: 18px" data-i18n="b1h">Avoir de l'ETH</h3><p style="margin: 0; color: #AEB6CC" data-i18n="b1p">Dans MetaMask ou Trust Wallet, sur le réseau Ethereum.</p></div>
-      <div class="card"><p class="step-n">2</p><h3 style="margin: 8px 0 6px; font-size: 18px" data-i18n="b2h">Ouvrir Uniswap</h3><p style="margin: 0; color: #AEB6CC" data-i18n="b2p">Par le bouton de ce site uniquement, et vérifier l'adresse du contrat.</p></div>
-      <div class="card"><p class="step-n">3</p><h3 style="margin: 8px 0 6px; font-size: 18px" data-i18n="b3h">Échanger un petit montant</h3><p style="margin: 0; color: #AEB6CC" data-i18n="b3p">Le pool est petit : le prix peut bouger très fort à chaque échange.</p></div>
-    </div>
-    <p style="margin: 16px 0 0"><a href="https://etherscan.io/address/0x8EC9482589F4fa57645102dC6937824971F3D954" target="_blank" rel="noopener" data-i18n="pool">Voir le pool Uniswap sur Etherscan</a></p>
-    <p class="warn" data-i18n="buy_warn">N'achète que ce que tu acceptes de perdre. Aucun prix, aucun rendement n'est promis. Ce n'est pas un conseil financier.</p>
-  </section>
-
-  <section class="wrap" id="tokenomics">
-    <h2>Tokenomics</h2>
-    <p class="sub" data-i18n="tok_p">Les 1 000 000 000 VOLRIA sont tous créés. Clique sur un portefeuille pour voir son solde. Équipe ouvre le verrou PinkLock.</p>
-    <div class="tok">
-      <div class="donut" role="img" aria-label="Répartition des 1 000 000 000 VOLRIA" data-i18n-aria="donut"><div><strong style="font-size: 30px">1 Md</strong><span class="muted">VOLRIA</span></div></div>
-      <div class="table-box">
-        <table>
-          <thead><tr><th>Wallet</th><th data-i18n="t_part">Part</th><th>VOLRIA</th><th data-i18n="t_unlock">Déblocage</th></tr></thead>
-          <tbody>
-            <tr><td><span class="dot" style="background: #5B8CFF"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x989f14004d535b27Ad7C50e43812d46C498A433E" target="_blank" rel="noopener" data-i18n="w_liq">Liquidité</a></td><td>30 %</td><td>300 000 000</td><td data-i18n="u_liq">Jetons LP verrouillés jusqu'au 9 décembre 2027. Le reste est ajouté au pool par étapes</td></tr>
-            <tr><td><span class="dot" style="background: #F5B83D"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x658A87402Be26D144DBCb18011d69B4FFc7B4803" target="_blank" rel="noopener" data-i18n="w_pre">Prévente</a></td><td>20 %</td><td>200 000 000</td><td data-i18n="u_pre">25 % à la livraison, puis 25 % par mois</td></tr>
-            <tr><td><span class="dot" style="background: #B794F6"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0x0678ef4d3B820DC97BF988A31A98DCA0765eE10f" target="_blank" rel="noopener">Application</a></td><td>20 %</td><td>200 000 000</td><td data-i18n="u_app">10 %, puis 7,5 % par mois au plus</td></tr>
-            <tr><td><span class="dot" style="background: #3FD39A"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0xF13dCC9c78f501046bdc58eeB90eC323aadde09a" target="_blank" rel="noopener" data-i18n="w_com">Communauté</a></td><td>15 %</td><td>150 000 000</td><td data-i18n="u_app">10 %, puis 7,5 % par mois au plus</td></tr>
-            <tr><td><span class="dot" style="background: #F27BB0"></span><a href="https://www.pinksale.finance/pinklock/ethereum/record/1021505" target="_blank" rel="noopener" data-i18n="w_team">Équipe</a></td><td>13 %</td><td>129 988 000</td><td data-i18n="u_team">Verrouillé sur PinkLock : 8,33 % le 10 mars 2027, puis tous les 30 jours</td></tr>
-            <tr><td><span class="dot" style="background: #8A93AD"></span><a href="https://etherscan.io/token/0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da?a=0xd5b7df25524c9986377fe5035a2a987a33eee57d" target="_blank" rel="noopener" data-i18n="w_part">Partenaire</a></td><td>2 %</td><td>20 000 000</td><td data-i18n="u_part">0 % pendant 3 mois, puis 1/12 par mois</td></tr>
-          </tbody>
-        </table>
-        <p class="muted" style="margin: 14px 0 0" data-i18n="tok_warn">L'allocation Équipe est verrouillée sur PinkLock. Les autres calendriers sont un engagement publié, pas une règle du contrat.</p>
-        <p class="muted" style="margin: 8px 0 0"><a href="https://www.pinksale.finance/pinklock/ethereum/record/1021503" target="_blank" rel="noopener">Verrou des jetons LP (35,2681) jusqu'au 9 décembre 2027</a> · pool <a href="https://etherscan.io/address/0x8EC9482589F4fa57645102dC6937824971F3D954" target="_blank" rel="noopener">0x8EC9482589F4fa57645102dC6937824971F3D954</a></p>
+  <main id="main">
+    <div id="top" class="hero">
+      <div class="wrap">
+        <p class="kicker" data-i18n="kicker">International business introducer</p>
+        <h1 data-i18n="h1">Connecting high-value assets with qualified international buyers.</h1>
+        <p class="lead" data-i18n="lead">Volria Online introduces sellers, dealers, and brokers to buyers in Europe, the United Kingdom, the United States, Canada, and worldwide. Commission is paid only upon a completed sale — zero upfront fees, always with a prior written agreement.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#contact" data-i18n="cta_contact">Contact Volria Online</a>
+          <a class="btn" href="#how" data-i18n="cta_how">See how it works</a>
+        </div>
+        <div class="trust">
+          <article>
+            <h2 data-i18n="t1h">Commission on closing only</h2>
+            <p data-i18n="t1p">Payment is due only when the sale is completed.</p>
+          </article>
+          <article>
+            <h2 data-i18n="t2h">Zero upfront fees</h2>
+            <p data-i18n="t2p">No retainer, listing fee, or advance payment is requested.</p>
+          </article>
+          <article>
+            <h2 data-i18n="t3h">Written agreement first</h2>
+            <p data-i18n="t3p">Every mandate proceeds only after prior written terms.</p>
+          </article>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="wrap">
-    <div class="card">
-      <h2 style="font-size: 24px; margin-bottom: 14px" data-i18n="tr_h">Transparence</h2>
-      <ul style="margin: 0; padding-left: 20px; color: #AEB6CC">
-        <li data-i18n="tr1">Propriété du contrat abandonnée : plus personne ne peut créer de VOLRIA.</li>
-        <li data-i18n="tr2">Le contrat n'a pas été audité par une société indépendante.</li>
-        <li data-i18n="tr3">Le pool Uniswap est petit : le prix peut varier très fortement.</li>
-        <li data-i18n="tr4">Aucun prix, aucune cotation, aucun rendement n'est promis.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap" id="route">
-    <h2 style="margin-bottom: 28px" data-i18n="n_road">Feuille de route</h2>
-    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-      <div class="card road now"><p class="muted" style="margin: 0; color: #F5B83D; font-weight: 600" data-i18n="r1d">T4 2026 · EN COURS</p><p style="font-weight: 600" data-i18n="r1h">Présence et transparence</p><p class="muted" data-i18n="r1p">Contrat, site, répartition publique, pool Uniswap</p></div>
-      <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r2d">T1 2027</p><p style="font-weight: 600" data-i18n="r2h">Sécurité</p><p class="muted" data-i18n="r2p">Préparation de l'audit</p></div>
-      <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r3d">T2 2027</p><p style="font-weight: 600" data-i18n="r3h">Vérification</p><p class="muted" data-i18n="r3p">Revue indépendante du contrat, rapport publié</p></div>
-      <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r4d">T3 2027</p><p style="font-weight: 600" data-i18n="r4h">Information</p><p class="muted" data-i18n="r4p">Guide anti-arnaque, outils pour la communauté</p></div>
-      <div class="card road"><p class="muted" style="margin: 0; font-weight: 600" data-i18n="r5d">T4 2027</p><p style="font-weight: 600" data-i18n="r5h">Bilan</p><p class="muted" data-i18n="r5p">Cadre légal par pays, bilan annuel</p></div>
-    </div>
-  </section>
-
-  <section class="wrap" id="securite">
-    <div class="card" style="display: flex; flex-wrap: wrap; gap: 32px">
-      <div style="flex: 1 1 360px; min-width: 0">
-        <h2 style="font-size: 28px; margin-bottom: 10px" data-i18n="off_h">Comptes officiels</h2>
-        <p style="margin: 0; color: #AEB6CC" data-i18n="off_p">Volria n'existe que sur ces comptes. Nous ne te contacterons jamais en privé pour vendre des jetons ou demander ta phrase secrète.</p>
+    <section id="categories">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="cats_h">Asset categories</h2>
+          <p data-i18n="cats_p">Introductions for high-value commercial and private assets, handled with discretion and a clear commission mandate.</p>
+        </div>
+        <div class="cats">
+          <article class="cat">
+            <img src="assets/categories/heavy-machinery.jpg" width="1280" height="720" data-i18n-alt="c1alt" alt="Illustration of construction machinery and a tractor">
+            <div class="body">
+              <h3 data-i18n="c1h">Heavy Machinery &amp; Construction Equipment</h3>
+              <p data-i18n="c1p">Excavators, tractors, and other professional equipment.</p>
+            </div>
+          </article>
+          <article class="cat">
+            <img src="assets/categories/land.jpg" width="1280" height="720" data-i18n-alt="c2alt" alt="Illustration of open countryside land">
+            <div class="body">
+              <h3 data-i18n="c2h">Commercial &amp; Residential Land</h3>
+              <p data-i18n="c2p">Plots and land holdings offered by owners or mandated sellers.</p>
+            </div>
+          </article>
+          <article class="cat">
+            <img src="assets/categories/real-estate.jpg" width="1280" height="720" data-i18n-alt="c3alt" alt="Illustration of a contemporary house">
+            <div class="body">
+              <h3 data-i18n="c3h">Houses &amp; Real Estate</h3>
+              <p data-i18n="c3p">Residential and commercial property introductions.</p>
+            </div>
+          </article>
+          <article class="cat">
+            <img src="assets/categories/boats-yachts.jpg" width="1280" height="720" data-i18n-alt="c4alt" alt="Illustration of a motor yacht on the water">
+            <div class="body">
+              <h3 data-i18n="c4h">Boats &amp; Yachts</h3>
+              <p data-i18n="c4p">Motor yachts and other high-value vessels.</p>
+            </div>
+          </article>
+          <article class="cat">
+            <img src="assets/categories/aircraft.jpg" width="1280" height="720" data-i18n-alt="c5alt" alt="Illustration of aircraft on an airfield">
+            <div class="body">
+              <h3 data-i18n="c5h">Aircraft</h3>
+              <p data-i18n="c5p">Private and commercial aircraft introductions.</p>
+            </div>
+          </article>
+          <article class="cat">
+            <div class="icon-panel" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="22" width="52" height="36" rx="4" stroke="#D4B06A" stroke-width="2.5"/>
+                <path d="M24 22v-4a12 12 0 0 1 24 0v4" stroke="#D4B06A" stroke-width="2.5"/>
+                <path d="M10 36h52" stroke="#D4B06A" stroke-width="2.5"/>
+                <circle cx="36" cy="36" r="3.5" fill="#D4B06A"/>
+              </svg>
+            </div>
+            <div class="body">
+              <h3 data-i18n="c6h">Other High-Value Commercial Assets</h3>
+              <p data-i18n="c6p">Additional mandates considered case by case, under written terms.</p>
+            </div>
+          </article>
+        </div>
+        <p class="note" data-i18n="cats_note">These images are category illustrations, not active third-party listings.</p>
       </div>
-      <div class="links" style="flex: 1 1 420px; min-width: 0">
-        <a href="https://x.com/volria_fr" target="_blank" rel="noopener">X · @volria_fr</a>
-        <a href="https://zealy.io/cw/volria" target="_blank" rel="noopener">Zealy · Volria</a>
-        <a href="https://www.facebook.com/profile.php?id=61596749170827" target="_blank" rel="noopener">Facebook · Volria</a>
-        <a href="https://github.com/Maxchomakh/volria" target="_blank" rel="noopener">GitHub · code source</a>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="how_h">How it works</h2>
+          <p data-i18n="how_p">A simple three-step process. The buyer and seller remain the parties to the transaction.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <p class="n">01</p>
+            <h3 data-i18n="s1h">Share your asset or mandate</h3>
+            <p data-i18n="s1p">Send the asset details and the commission terms you propose.</p>
+          </article>
+          <article class="step">
+            <p class="n">02</p>
+            <h3 data-i18n="s2h">Buyer sourcing and qualification</h3>
+            <p data-i18n="s2p">Volria Online sources and qualifies international buyers for the mandate.</p>
+          </article>
+          <article class="step">
+            <p class="n">03</p>
+            <h3 data-i18n="s3h">Direct transaction, commission on close</h3>
+            <p data-i18n="s3p">Buyer and seller transact directly. Commission is paid only when the sale closes.</p>
+          </article>
+        </div>
       </div>
-      <p class="muted" style="flex: 1 1 100%; margin: 0"><span data-i18n="docs">Documents (en français) :</span> <a href="roadmap.html">roadmap</a> · <a href="specification.html">spécification</a> · <a href="architecture.html">architecture</a> · <a href="securite.html">sécurité</a> · <a href="mentions-legales.html">mentions légales</a></p>
+    </section>
+
+    <section id="presentation">
+      <div class="wrap">
+        <div class="video-card">
+          <div class="play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div>
+            <p class="kicker" data-i18n="vid_kicker">Official presentation</p>
+            <h2 data-i18n="vid_h">Watch the English presentation</h2>
+            <p data-i18n="vid_p">A short official video introducing Volria Online and the commission-only introducer model.</p>
+            <a class="btn btn-gold" href="https://youtube.com/shorts/GSvQczlsNSU" target="_blank" rel="noopener" data-i18n="vid_btn">Open the presentation video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="notice">
+      <div class="wrap">
+        <div class="warn" role="note">
+          <h2 data-i18n="warn_h">Anti-scam notice</h2>
+          <p data-i18n="warn_p">Anti-Scam Notice: Volria never asks for upfront fees, bank details, passwords, or identity documents. Beware of anyone who asks for money in the name of Volria. Always verify official channels on volria.online.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="contact_h">Contact and official channels</h2>
+          <p data-i18n="contact_p">Use only the channels listed here. Volria Online will not ask for payment, passwords, or identity documents through unofficial accounts.</p>
+        </div>
+        <div class="channels">
+          <a href="mailto:contact@volria.online"><small data-i18n="ch_email">Email</small>contact@volria.online</a>
+          <a href="https://x.com/volria_fr" target="_blank" rel="noopener"><small data-i18n="ch_x">X</small>@volria_fr</a>
+          <a href="https://www.linkedin.com/in/commakh-mohamed-8a247814a/" target="_blank" rel="noopener"><small data-i18n="ch_li">LinkedIn</small>commakh-mohamed</a>
+          <a href="https://www.instagram.com/volriaworld/" target="_blank" rel="noopener"><small data-i18n="ch_ig">Instagram</small>@volriaworld</a>
+          <a href="https://www.facebook.com/profile.php?id=61596749170827" target="_blank" rel="noopener"><small data-i18n="ch_fb">Facebook</small>Volria Page</a>
+          <a href="https://www.reddit.com/user/Maxchomakh/" target="_blank" rel="noopener"><small data-i18n="ch_rd">Reddit</small>u/Maxchomakh</a>
+        </div>
+        <div class="store">
+          <h3 data-i18n="store_h">Online shopping storefront</h3>
+          <p data-i18n="store_p">volria.net is our separate online shopping and affiliate storefront. It is distinct from Volria Online’s business-introducer activity.</p>
+          <a class="btn" href="https://volria.net" target="_blank" rel="noopener" data-i18n="store_btn">Visit volria.net</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p data-i18n="foot_copy">Volria Online · International business introducer</p>
+      <p>
+        <a href="/crypto/" data-i18n="foot_archive">VOLRIA Blockchain Archive</a>
+        ·
+        <a href="mentions-legales.html" data-i18n="foot_legal">Legal notice</a>
+      </p>
     </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p style="margin: 0">Contact : <a href="mailto:contact@volria.online">contact@volria.online</a> · <a href="mentions-legales.html" data-i18n="legal">Mentions légales</a></p>
-    <p style="margin: 0" data-i18n="foot">VOLRIA · licence MIT · rien sur ce site n'est un conseil financier</p>
-  </div>
-</footer>
-
-<dialog id="wallets" aria-labelledby="w-title">
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-    <h2 id="w-title" style="margin: 0; font-size: 22px" data-i18n="connect">Connecter un wallet</h2>
-    <button class="x" type="button" id="w-close" aria-label="Fermer" data-i18n-aria="close">×</button>
-  </div>
-  <p class="muted" style="margin: 8px 0 0" data-i18n="w_p">Wallets compatibles Ethereum détectés sur cet appareil.</p>
-  <div class="w-list" id="w-list"></div>
-  <p class="msg" id="w-msg" role="status"></p>
-  <p class="muted" style="margin: 12px 0 0" data-i18n="w_safe">La connexion sert seulement à afficher ton solde VOLRIA. Volria ne demande jamais ta phrase secrète.</p>
-</dialog>
-
-<script>
-(function () {
-  var TOKEN = "0xE22A0D6e66CEe90F3A5c7C2e043781f4B1f1e6da";
-  var EN = {
-    n_token: "The token", n_buy: "Buy", n_road: "Roadmap", n_sec: "Security", n_legal: "Legal", legal: "Legal notice", connect: "Connect a wallet",
-    buy_btn: "Buy on Uniswap", kicker: "ERC-20 TOKEN · ETHEREUM", h1: "A transparent token, verifiable by anyone.",
-    lead: "Volria raises awareness of crypto scams. Every wallet, every rule and every movement is public on Etherscan.",
-    verify: "Verify on Etherscan", addr_l: "Official contract address", copy: "Copy address", add: "Add to my wallet",
-    addr_w: "Always check this address before buying a token named Volria.", s1: "Total supply, fixed", s2: "Buy / sell tax",
-    s3: "Source code", s3v: "Verified, public", buy_h: "Buy VOLRIA", buy_p: "VOLRIA trades on Uniswap v2 against ETH. No card purchase.",
-    b1h: "Get ETH", b1p: "In MetaMask or Trust Wallet, on the Ethereum network.", b2h: "Open Uniswap",
-    b2p: "Only through this site's button, and check the contract address.", b3h: "Swap a small amount",
-    b3p: "The pool is small: the price can move a lot with each swap.", pool: "View the Uniswap pool on Etherscan",
-    buy_warn: "Only buy what you can afford to lose. No price and no return is promised. This is not financial advice.",
-    tok_p: "All 1,000,000,000 VOLRIA have been created. Click a wallet to see its balance. Team opens the PinkLock lock.",
-    donut: "Distribution of the 1,000,000,000 VOLRIA", t_part: "Share", t_unlock: "Unlock", w_liq: "Liquidity", w_pre: "Presale",
-    w_com: "Community", w_team: "Team", w_part: "Partner", u_liq: "LP tokens locked until 9 December 2027. The rest is added to the pool in steps",
-    u_pre: "25% at delivery, then 25% per month", u_app: "10%, then at most 7.5% per month", u_team: "Locked on PinkLock: 8.33% on 10 March 2027, then every 30 days",
-    u_part: "0% for 3 months, then 1/12 per month",
-    tok_warn: "The team allocation is locked on PinkLock. The other schedules are a published commitment, not a rule of the contract.",
-    tr_h: "Transparency", tr1: "Contract ownership renounced: nobody can create more VOLRIA.", tr2: "The contract has not been audited by an independent firm.",
-    tr3: "The Uniswap pool is small: the price can vary a lot.", tr4: "No price, listing or return is promised.",
-    r1d: "Q4 2026 · IN PROGRESS", r1h: "Presence and transparency", r1p: "Contract, website, public distribution, Uniswap pool",
-    r2d: "Q1 2027", r2h: "Security", r2p: "Audit preparation", r3d: "Q2 2027", r3h: "Verification", r3p: "Independent contract review, published report",
-    r4d: "Q3 2027", r4h: "Information", r4p: "Anti-scam guide, tools for the community", r5d: "Q4 2027", r5h: "Review", r5p: "Legal framework by country, annual review",
-    off_h: "Official accounts", off_p: "Volria exists only on these accounts. We will never contact you privately to sell tokens or ask for your secret phrase.",
-    docs: "Documents (in French):", foot: "VOLRIA · MIT licence · nothing on this site is financial advice", close: "Close",
-    w_p: "Ethereum-compatible wallets detected on this device.", w_safe: "Connecting only shows your VOLRIA balance. Volria never asks for your secret phrase.",
-    m_none: "No wallet detected. Install MetaMask, Rabby or another Ethereum wallet, or open this site in your mobile wallet's browser.",
-    m_copied: "Address copied.", m_copyfail: "Copy failed: select the address by hand.", m_added: "VOLRIA added to your wallet.",
-    m_cancel: "Cancelled.", m_refused: "The wallet refused the request.", m_chain: "Switch your wallet to the Ethereum network.",
-    m_conn: "Connected", m_bal: "VOLRIA balance"
-  };
-  var FR = {
-    close: "Fermer", donut: "Répartition des 1 000 000 000 VOLRIA",
-    m_none: "Aucun wallet détecté. Installe MetaMask, Rabby ou un autre wallet Ethereum, ou ouvre ce site dans le navigateur de ton wallet mobile.",
-    m_copied: "Adresse copiée.", m_copyfail: "Copie impossible : sélectionne l'adresse à la main.", m_added: "VOLRIA ajouté à ton wallet.",
-    m_cancel: "Annulé.", m_refused: "Le wallet a refusé la demande.", m_chain: "Passe ton wallet sur le réseau Ethereum.",
-    m_conn: "Connecté", m_bal: "Solde VOLRIA"
-  };
-  var lang = "fr";
-  document.querySelectorAll("[data-i18n]").forEach(function (el) { FR[el.getAttribute("data-i18n")] = FR[el.getAttribute("data-i18n")] || el.textContent; });
-  function T(k) { return (lang === "en" ? EN[k] : FR[k]) || FR[k] || k; }
-  function setLang(l) {
-    lang = l === "en" ? "en" : "fr";
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
-    try { localStorage.setItem("volria-lang", lang); } catch (e) {}
-  }
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
-  try { if (localStorage.getItem("volria-lang") === "en") setLang("en"); } catch (e) {}
-
-  function say(id, k, kind, extra) { var m = document.getElementById(id); m.textContent = T(k) + (extra || ""); m.className = "msg" + (kind ? " " + kind : ""); }
-
-  document.getElementById("copy-address").addEventListener("click", function () {
-    navigator.clipboard.writeText(TOKEN).then(function () { say("wallet-msg", "m_copied", "ok"); }, function () { say("wallet-msg", "m_copyfail", "err"); });
-  });
-
-  // Wallets annoncés par EIP-6963 (chaque wallet fournit lui-même son nom et son logo)
-  var found = [];
-  window.addEventListener("eip6963:announceProvider", function (ev) {
-    var d = ev.detail;
-    if (!d || !d.info || !d.provider || found.some(function (f) { return f.info.uuid === d.info.uuid; })) return;
-    found.push(d);
-  });
-  window.dispatchEvent(new Event("eip6963:requestProvider"));
-  function providers() {
-    if (found.length) return found;
-    return window.ethereum ? [{ info: { name: "Wallet", icon: "" }, provider: window.ethereum }] : [];
-  }
-
-  async function onMainnet(p) {
-    var id = await p.request({ method: "eth_chainId" });
-    if (id === "0x1") return true;
-    try { await p.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] }); return true; } catch (e) { return false; }
-  }
-
-  document.getElementById("add-metamask").addEventListener("click", async function () {
-    var list = providers();
-    if (!list.length) return say("wallet-msg", "m_none", "err");
-    var p = list[0].provider;
-    try {
-      if (!(await onMainnet(p))) return say("wallet-msg", "m_chain", "err");
-      var ok = await p.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: { address: TOKEN, symbol: "VOLRIA", decimals: 18, image: "https://volria.online/img/volria-logo-256.png" } } });
-      say("wallet-msg", ok ? "m_added" : "m_cancel", ok ? "ok" : "");
-    } catch (e) { say("wallet-msg", e && e.code === 4001 ? "m_cancel" : "m_refused", "err"); }
-  });
-
-  var dlg = document.getElementById("wallets");
-  document.getElementById("w-close").addEventListener("click", function () { dlg.close(); });
-  document.getElementById("connect").addEventListener("click", function () {
-    var box = document.getElementById("w-list");
-    box.textContent = "";
-    document.getElementById("w-msg").textContent = "";
-    var list = providers();
-    if (!list.length) say("w-msg", "m_none", "err");
-    list.forEach(function (w) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "w-item";
-      var icon = String(w.info.icon || "");
-      if (/^data:image\/(png|svg\+xml|webp|jpeg);/.test(icon)) { var img = document.createElement("img"); img.src = icon; img.alt = ""; b.appendChild(img); }
-      var name = document.createElement("span"); name.textContent = String(w.info.name || "Wallet").slice(0, 40); b.appendChild(name);
-      b.addEventListener("click", function () { connect(w.provider); });
-      box.appendChild(b);
-    });
-    dlg.showModal();
-  });
-
-  async function connect(p) {
-    try {
-      var acc = await p.request({ method: "eth_requestAccounts" });
-      if (!acc || !acc[0]) return say("w-msg", "m_cancel", "err");
-      if (!(await onMainnet(p))) return say("w-msg", "m_chain", "err");
-      var a = String(acc[0]);
-      if (!/^0x[0-9a-fA-F]{40}$/.test(a)) return say("w-msg", "m_refused", "err");
-      var raw = await p.request({ method: "eth_call", params: [{ to: TOKEN, data: "0x70a08231" + a.slice(2).toLowerCase().padStart(64, "0") }, "latest"] });
-      var bal = BigInt(raw && raw !== "0x" ? raw : "0x0") / 10n ** 18n;
-      say("w-msg", "m_conn", "ok", " : " + a.slice(0, 6) + "…" + a.slice(-4) + " · " + T("m_bal") + " : " + bal.toLocaleString(lang === "en" ? "en-US" : "fr-FR"));
-      document.getElementById("connect").textContent = a.slice(0, 6) + "…" + a.slice(-4);
-    } catch (e) { say("w-msg", e && e.code === 4001 ? "m_cancel" : "m_refused", "err"); }
-  }
-})();
-</script>
+  </footer>
+  <script src="assets/site.js"></script>
 </body>
 </html>

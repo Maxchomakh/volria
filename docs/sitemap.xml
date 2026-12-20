@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://volria.online/</loc></url>
+  <url><loc>https://volria.online/mentions-legales.html</loc></url>
+  <url><loc>https://volria.online/securite.html</loc></url>
   <url><loc>https://volria.online/roadmap.html</loc></url>
   <url><loc>https://volria.online/specification.html</loc></url>
   <url><loc>https://volria.online/architecture.html</loc></url>
-  <url><loc>https://volria.online/securite.html</loc></url>
-  <url><loc>https://volria.online/mentions-legales.html</loc></url>
   <url><loc>https://volria.online/logo-etherscan.html</loc></url>
+  <url><loc>https://volria.online/crypto/</loc></url>
+  <url><loc>https://volria.online/crypto/roadmap.html</loc></url>
+  <url><loc>https://volria.online/crypto/specification.html</loc></url>
+  <url><loc>https://volria.online/crypto/architecture.html</loc></url>
+  <url><loc>https://volria.online/crypto/securite.html</loc></url>
+  <url><loc>https://volria.online/crypto/mentions-legales.html</loc></url>
+  <url><loc>https://volria.online/crypto/logo-etherscan.html</loc></url>
 </urlset>
