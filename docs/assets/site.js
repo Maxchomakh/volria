@@ -1,5 +1,5 @@
 (function () {
-  var I18N = {
+  var HOME_I18N = {
     en: {
       title: "Volria Online — International Business Introducer",
       description: "Volria Online connects sellers, dealers, and brokers with qualified international buyers for high-value assets. Commission is paid only when a sale is completed.",
@@ -8,6 +8,7 @@
       nav_cats: "Categories",
       nav_how: "How it works",
       nav_video: "Presentation",
+      nav_guides: "Guides",
       nav_contact: "Contact",
       lang_label: "Language",
       kicker: "International business introducer",
@@ -49,6 +50,19 @@
       s2p: "Volria Online sources and qualifies international buyers for the mandate.",
       s3h: "Direct transaction, commission on close",
       s3p: "Buyer and seller transact directly. Commission is paid only when the sale closes.",
+      guides_h: "Guides & Resources",
+      guides_p: "Practical bilingual notes on commission-only introductions, written mandates, and verification for high-value international asset deals.",
+      g1h: "Selling heavy machinery internationally on commission",
+      g1p: "How a written introducer mandate can help market excavators, cranes, and loaders without upfront fees.",
+      g1alt: "Illustration of construction machinery and a tractor",
+      g2h: "Selling land to international buyers",
+      g2p: "What owners can prepare before offering agricultural or industrial plots across borders.",
+      g2alt: "Illustration of open countryside land",
+      g3h: "Anti-scam checklist for high-value deals",
+      g3p: "Verification steps for international asset sales, including how to confirm official Volria channels.",
+      g3alt: "Illustration of a contemporary house",
+      guides_more: "Read the guide",
+      guides_btn: "Browse all guides",
       vid_kicker: "Official presentation",
       vid_h: "Watch the English presentation",
       vid_p: "A short official video introducing Volria Online and the commission-only introducer model.",
@@ -67,6 +81,7 @@
       store_p: "volria.net is our separate online shopping and affiliate storefront. It is distinct from Volria Online’s business-introducer activity.",
       store_btn: "Visit volria.net",
       foot_copy: "Volria Online · International business introducer",
+      foot_guides: "Guides",
       foot_archive: "VOLRIA Blockchain Archive",
       foot_legal: "Legal notice"
     },
@@ -78,6 +93,7 @@
       nav_cats: "Catégories",
       nav_how: "Fonctionnement",
       nav_video: "Présentation",
+      nav_guides: "Guides",
       nav_contact: "Contact",
       lang_label: "Langue",
       kicker: "Apporteur d’affaires international",
@@ -119,6 +135,19 @@
       s2p: "Volria Online recherche et qualifie des acheteurs internationaux pour le mandat.",
       s3h: "Transaction directe, commission à la conclusion",
       s3p: "L’acheteur et le vendeur traitent directement. La commission n’est due que lorsque la vente est conclue.",
+      guides_h: "Guides et ressources",
+      guides_p: "Notes pratiques bilingues sur les mises en relation à la commission, les mandats écrits et la vérification des transactions internationales d’actifs de grande valeur.",
+      g1h: "Vendre des engins lourds à l’international à la commission",
+      g1p: "Comment un mandat d’apporteur écrit peut aider à présenter pelles, grues et chargeuses, sans frais d’avance.",
+      g1alt: "Illustration d’engins de chantier et d’un tracteur",
+      g2h: "Vendre un terrain à des acheteurs internationaux",
+      g2p: "Ce qu’un propriétaire peut préparer avant de proposer des parcelles agricoles ou industrielles hors frontières.",
+      g2alt: "Illustration d’un terrain en pleine campagne",
+      g3h: "Checklist anti-arnaque pour transactions de grande valeur",
+      g3p: "Étapes de vérification pour les ventes internationales d’actifs, y compris comment confirmer les canaux officiels de Volria.",
+      g3alt: "Illustration d’une maison contemporaine",
+      guides_more: "Lire le guide",
+      guides_btn: "Voir tous les guides",
       vid_kicker: "Présentation officielle",
       vid_h: "Voir la présentation en anglais",
       vid_p: "Une courte vidéo officielle présentant Volria Online et le modèle d’apporteur d’affaires rémunéré uniquement à la commission.",
@@ -137,20 +166,22 @@
       store_p: "volria.net est notre boutique en ligne et vitrine d’affiliation, distincte de l’activité d’apporteur d’affaires de Volria Online.",
       store_btn: "Visiter volria.net",
       foot_copy: "Volria Online · Apporteur d’affaires international",
+      foot_guides: "Guides",
       foot_archive: "VOLRIA Blockchain Archive",
       foot_legal: "Mentions légales"
     }
   };
 
+  var I18N = window.VOLRIA_I18N || HOME_I18N;
   var lang = "en";
 
   function apply(next) {
     lang = next === "fr" ? "fr" : "en";
-    var dict = I18N[lang];
+    var dict = I18N[lang] || {};
     document.documentElement.lang = lang;
-    document.title = dict.title;
+    if (dict.title) document.title = dict.title;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", dict.description);
+    if (desc && dict.description) desc.setAttribute("content", dict.description);
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (dict[key]) el.textContent = dict[key];
@@ -163,6 +194,10 @@
       var key = el.getAttribute("data-i18n-aria");
       if (dict[key]) el.setAttribute("aria-label", dict[key]);
     });
+    document.querySelectorAll("[data-lang-block]").forEach(function (el) {
+      if (el.getAttribute("data-lang-block") === lang) el.removeAttribute("hidden");
+      else el.setAttribute("hidden", "");
+    });
     document.querySelectorAll(".lang button").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
     });
@@ -171,6 +206,19 @@
 
   document.querySelectorAll(".lang button").forEach(function (btn) {
     btn.addEventListener("click", function () { apply(btn.getAttribute("data-lang")); });
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var value = btn.getAttribute("data-filter");
+      document.querySelectorAll("[data-filter]").forEach(function (other) {
+        other.setAttribute("aria-pressed", String(other.getAttribute("data-filter") === value));
+      });
+      document.querySelectorAll("[data-category]").forEach(function (card) {
+        var show = value === "all" || card.getAttribute("data-category") === value;
+        card.hidden = !show;
+      });
+    });
   });
 
   try {
